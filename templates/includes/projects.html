@@ -40,7 +40,7 @@
                         {% for item in portfolio_items %}
                             {# ستون هر پروژه با کلاس‌های دسته‌بندی برای فیلتر شدن #}
                             <div class="min-[1200px]:w-[33.33%] min-[768px]:w-[50%] w-full px-[12px] mb-[24px] item {% for cat in item.categories.all %}{{ cat.slug }} {% endfor %}">
-                                <div class="bix-project-card">
+                                <div class="bix-project-card flex flex-col h-full">
                                     {# بخش تصویر پروژه با افکت هاور و لینک به گالری Fancybox #}
                                     <div class="project-image relative px-[30px] pb-[30px] overflow-hidden rounded-[30px] z-[1] max-[480px]:px-[20px] max-[480px]:pb-[20px]">
                                         {% if item.main_picture %}
@@ -49,13 +49,13 @@
                                                 <div class="overlay-project-card transition-all duration-[0.3s] ease-in-out opacity-[0] w-[calc(100%-60px)] h-[calc(100%-30px)] absolute top-[0] right-[30px] rounded-[30px] flex items-center justify-center bg-[#00000080] z-[45] overflow-hidden max-[480px]:p-[0] max-[480px]:w-[calc(100%-40px)] max-[480px]:h-[calc(100%-20px)] max-[480px]:top-[0] max-[480px]:bottom-[0] max-[480px]:right-[20px] max-[480px]:left-[20px]"></div>
                                                 {# تصویر بندانگشتی پروژه #}
                                                 {% if item.thumbnail_picture %}
-                                                    <img src="{{ item.thumbnail_picture.url }}" alt="{{ item.title }}" class="transition-all duration-[0.3s] ease-in-out w-full">
+                                                    <img src="{{ item.thumbnail_picture.url }}" alt="{{ item.title }}" class="transition-all duration-[0.3s] ease-in-out w-full aspect-[4/3] object-cover object-top">
                                                 {% endif %}
                                             </a>
                                         {% endif %}
                                     </div>
                                     {# بخش اطلاعات پروژه شامل عنوان، دسته‌بندی و توضیحات #}
-                                    <div class="project-contact pt-[170px] pb-[30px] px-[30px] mt-[-175px] relative z-[0] border-[1px] border-solid border-[#1b1c20] rounded-[30px] max-[480px]:pb-[20px] max-[480px]:px-[20px]">
+                                    <div class="project-contact flex-1 pt-[170px] pb-[30px] px-[30px] mt-[-175px] relative z-[0] border-[1px] border-solid border-[#1b1c20] rounded-[30px] max-[480px]:pb-[20px] max-[480px]:px-[20px]">
                                         {# عنوان پروژه با لینک به صفحه جزئیات یا لینک خارجی #}
                                         <h5 class="mb-[2px] text-[18px] text-[#111a24] tracking-[0.03rem] leading-[1.2] font-medium">
                                             <a href="{% if item.link %}{{ item.link }}{% else %}#{% endif %}" class="transition-all duration-[0.3s] ease-in-out font-montserrat leading-[26px] tracking-[0.03rem] text-[18px] max-[1399px]:text-[17px] font-semibold text-[#111a24] hover:text-[#f41a4a]">
