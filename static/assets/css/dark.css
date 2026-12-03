@@ -21,15 +21,14 @@ header .bix-navbar {
   color: #9ba5b5;
 }
 
+/* Keep the site's own logo in dark mode (inverted), hide the template's "Biox" dark logo */
 .bix-logo {
-  display: none;
+  display: flex !important;
+  filter: invert(1) brightness(1.2);
 }
 
 .dark-logo {
-  padding: 0 15px;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
+  display: none !important;
 }
 
 .bix-main-menu ul li a {
@@ -652,3 +651,67 @@ ul.nav-tabs {
   color: #9ba5b5;
 }
 /*# sourceMappingURL=dark.css.map */
+
+/* ------------------------------------------------------------------
+   Dark mode for elements styled with hard-coded Tailwind colors.
+   Matches exact class tokens ([class~=...]) so hover:/responsive
+   variants are not affected.
+------------------------------------------------------------------- */
+[class~="text-[#111a24]"],
+[class~="text-[#1b1c20]"],
+[class~="text-[#495461]"],
+[class~="text-[#555]"],
+[class~="text-[#777]"] {
+  color: #ced2d9 !important;
+}
+
+[class~="text-[#999]"] {
+  color: #9ba5b5 !important;
+}
+
+[class~="bg-[#fff]"],
+[class~="bg-[#f7f5fb]"],
+[class~="bg-[#f8f6fc]"] {
+  background-color: #14151a !important;
+}
+
+[class~="border-[#111a24]"],
+[class~="border-[#eae8ef]"] {
+  border-color: #3f4458 !important;
+}
+
+/* The white circle of the hire banner keeps its light look (dark text on white) */
+.bix-rounded-circle {
+  background-color: #fff !important;
+}
+.bix-rounded-circle [class~="text-[#111a24]"] {
+  color: #111a24 !important;
+}
+
+/* Hire modal: dark form fields */
+.bix-modal input,
+.bix-modal textarea,
+.bix-modal select {
+  background-color: #1d1e24 !important;
+  color: #ced2d9 !important;
+}
+.bix-modal-overlay {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+.bix-modal .bix-tab-popup.active {
+  background-color: #1d1e24 !important;
+  border-color: #ced2d9 !important;
+}
+.bix-modal .bix-tab-popup.active a {
+  color: #ced2d9 !important;
+}
+
+/* Tools sidebar */
+.bix-tools-sidebar {
+  background-color: #14151a !important;
+}
+.bix-tools-sidebar h3,
+.bix-tools-sidebar h6,
+.bix-tools-sidebar p {
+  color: #ced2d9 !important;
+}
