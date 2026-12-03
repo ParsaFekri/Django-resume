@@ -2,6 +2,9 @@
 (function ($) {
     "use strict";
 
+    /* Base URL for static files (set in scripts.html, falls back to /static/) */
+    var STATIC_URL = window.STATIC_URL || "/static/";
+
     /* Loader */
     $(window).on("load", function () {
         $(".bix-loader").fadeOut("slow");
@@ -284,55 +287,55 @@
     $(".color-1").on("click", function () {
         $("#add_class").remove();
         $("head").append(
-            '<link rel="stylesheet" href="assets/css/color-1.css" id="add_class">'
+            '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/color-1.css" id="add_class">'
         );
     });
     $(".color-2").on("click", function () {
         $("#add_class").remove();
         $("head").append(
-            '<link rel="stylesheet" href="assets/css/color-2.css" id="add_class">'
+            '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/color-2.css" id="add_class">'
         );
     });
     $(".color-3").on("click", function () {
         $("#add_class").remove();
         $("head").append(
-            '<link rel="stylesheet" href="assets/css/color-3.css" id="add_class">'
+            '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/color-3.css" id="add_class">'
         );
     });
     $(".color-4").on("click", function () {
         $("#add_class").remove();
         $("head").append(
-            '<link rel="stylesheet" href="assets/css/color-4.css" id="add_class">'
+            '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/color-4.css" id="add_class">'
         );
     });
     $(".color-5").on("click", function () {
         $("#add_class").remove();
         $("head").append(
-            '<link rel="stylesheet" href="assets/css/color-5.css" id="add_class">'
+            '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/color-5.css" id="add_class">'
         );
     });
     $(".color-6").on("click", function () {
         $("#add_class").remove();
         $("head").append(
-            '<link rel="stylesheet" href="assets/css/color-6.css" id="add_class">'
+            '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/color-6.css" id="add_class">'
         );
     });
     $(".color-7").on("click", function () {
         $("#add_class").remove();
         $("head").append(
-            '<link rel="stylesheet" href="assets/css/color-7.css" id="add_class">'
+            '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/color-7.css" id="add_class">'
         );
     });
     $(".color-8").on("click", function () {
         $("#add_class").remove();
         $("head").append(
-            '<link rel="stylesheet" href="assets/css/color-8.css" id="add_class">'
+            '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/color-8.css" id="add_class">'
         );
     });
     $(".color-9").on("click", function () {
         $("#add_class").remove();
         $("head").append(
-            '<link rel="stylesheet" href="assets/css/color-9.css" id="add_class">'
+            '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/color-9.css" id="add_class">'
         );
     });
 
@@ -347,7 +350,7 @@
     $(".rtl").on("click", function () {
         $("#add_rtl").remove();
         $("head").append(
-            '<link rel="stylesheet" href="assets/css/rtl.css" id="add_rtl">'
+            '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/rtl.css" id="add_rtl">'
         );
     });
 
@@ -362,7 +365,7 @@
     $(".dark").on("click", function () {
         $("#add_dark").remove();
         $("head").append(
-            '<link rel="stylesheet" href="assets/css/dark.css" id="add_dark">'
+            '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/dark.css" id="add_dark">'
         );
     });
 
