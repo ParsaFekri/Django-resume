@@ -14,7 +14,7 @@
                     
                     {# متن کپی‌رایت شامل سال جاری، نام سایت و متن حقوق #}
                     <p class="font-montserrat text-[15px] font-medium text-[#777] leading-[30px] tracking-[0.03rem] m-[0] max-[480px]:mb-[8px]">
-                        &copy; {{ current_year }} 
+                        &copy; <span id="copyright_year">{{ current_year }}</span>
                         {# نام سایت به‌صورت لینک به صفحه اصلی، در صورت نبود مقدار، «parsanova» نمایش داده می‌شود #}
                         <a href="{% url 'core:index' %}" class="font-semibold text-[#111a24] hover:text-[#f41a4a] transition-colors duration-300">
                             {{ footer.site_name|default:"parsanova" }}
