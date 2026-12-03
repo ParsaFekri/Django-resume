@@ -1,0 +1,84 @@
+{# بارگذاری فایل‌های استاتیک برای دسترسی به تصاویر و منابع #}
+{% load static %}
+
+{# بخش نظرات مشتریان - نمایش اسلایدر نظرات همراه با تصاویر تزئینی #}
+<section class="section-testimonials relative py-[50px] max-[991px]:py-[40px] max-[767px]:py-[35px]" id="testimonial">
+    {# کانتینر اصلی با عرض واکنش‌گرا #}
+    <div class="flex flex-wrap justify-between items-center mx-auto min-[1400px]:max-w-[1320px] min-[1200px]:max-w-[1140px] min-[992px]:max-w-[960px] min-[768px]:max-w-[720px] min-[576px]:max-w-[540px]">
+        <div class="flex flex-wrap w-full">
+            {# بخش عنوان و خط تزئینی #}
+            <div class="w-full px-[12px]">
+                {# عنوان بخش نظرات با متن پویا از اولین نظر یا مقدار پیش‌فرض #}
+                <div class="bix-banner mb-[30px] flex justify-center text-center max-[1199px]:mb-[25px] max-[767px]:mb-[20px]" data-aos="fade-up" data-aos-duration="2000" data-aos-delay="400">
+                    <h4 class="font-montserrat text-[36px] font-bold text-[#111a24] tracking-[0.03rem] leading-[1.2] max-[1199px]:text-[32px] max-[767px]:text-[28px] max-[575px]:text-[24px]">
+                        <span class="text-[#f41a4a]">{{ testimonials.first.title|default:"پژواک‌های درخشندگی" }}</span>
+                    </h4>
+                </div>
+                {# خط تزئینی زیر عنوان #}
+                <div class="bix-banner-line mb-[110px]" data-aos="fade-up" data-aos-duration="2000" data-aos-delay="600">
+                    <span class="inner-border relative flex justify-center"></span>
+                </div>
+            </div>
+            {# بخش محتوای نظرات شامل تصاویر تزئینی و اسلایدر #}
+            <div class="w-full px-[12px]">
+                <div class="bix-testimonials relative" data-aos="fade-up" data-aos-duration="2000" data-aos-delay="800">
+                    <!-- تصاویر تزئینی شناور در گوشه‌های بخش (بدون تغییر) -->
+                    <img src="{% static 'assets/img/testimonials/img-1.png' %}" alt="testimonials-1" class="testimonials-img-1 z-[-1] h-[80px] w-[80px] absolute top-[0] left-[50px] rotate-[-12deg] blur-[3px] opacity-[0.8] max-[1399px]:h-[60px] max-[1399px]:w-[60px] max-[1399px]:left-[10px] max-[1199px]:hidden">
+                    <img src="{% static 'assets/img/testimonials/img-2.png' %}" alt="testimonials-2" class="testimonials-img-2 z-[-1] h-[60px] w-[60px] absolute bottom-[0] left-[0] rounded-[15px] rotate-[10deg] max-[1399px]:h-[50px] max-[1399px]:w-[50px] max-[1199px]:hidden">
+                    <img src="{% static 'assets/img/testimonials/img-3.png' %}" alt="testimonials-3" class="testimonials-img-3 z-[-1] h-[50px] w-[50px] absolute top-[0] right-[500px] rounded-[15px] rotate-[-10deg] blur-[3px] opacity-[0.8] max-[1399px]:right-auto max-[1399px]:top-[-100px] max-[991px]:right-auto max-[991px]:left-[0] max-[991px]:top-[-80px] max-[767px]:hidden">
+                    <img src="{% static 'assets/img/testimonials/img-4.png' %}" alt="testimonials-4" class="testimonials-img-4 z-[-1] h-[60px] w-[60px] absolute top-[-100px] right-[250px] rounded-[15px] rotate-[10deg] max-[1399px]:top-[-120px] max-[1399px]:right-[200px] max-[991px]:right-auto max-[991px]:left-[100px] max-[767px]:right-auto max-[767px]:left-[0]">
+                    <img src="{% static 'assets/img/testimonials/img-5.png' %}" alt="testimonials-5" class="testimonials-img-5 z-[-1] h-[70px] w-[70px] absolute top-[50px] right-[0] rounded-[15px] rotate-[5deg] max-[1399px]:h-[40px] max-[1399px]:w-[40px] max-[1399px]:top-[-70px] max-[991px]:top-[-150px]">
+                    <img src="{% static 'assets/img/testimonials/img-6.png' %}" alt="testimonials-6" class="testimonials-img-6 z-[-1] h-[60px] w-[60px] absolute bottom-[0] right-[80px] rounded-[15px] rotate-[-15deg] blur-[3px] opacity-[0.8] max-[1399px]:h-[50px] max-[1399px]:w-[50px] max-[1399px]:right-[200px] max-[1399px]:bottom-[120px] max-[991px]:bottom-auto max-[991px]:top-[-20px] max-[991px]:right-[50px]">
+                    {# عنوان عمودی تزئینی در کنار بخش #}
+                    <div class="inner-banner rotate-[270deg] absolute top-[0] left-[150px] bottom-[0] z-[-4] max-[1399px]:left-[90px] max-[1199px]:left-[10px] max-[991px]:hidden">
+                        <h4 class="font-montserrat text-[42px] font-bold text-[#fff] opacity-[0.15] tracking-[0.03rem] leading-[1.2] max-[1399px]:text-[38px] max-[1199px]:text-[34px]">نظرات مشتریان</h4>
+                    </div>
+
+                    <!-- اسلایدر نظرات با پلاگین Owl Carousel -->
+                    <div class="owl-carousel testimonials-slider z-[-1]">
+                        {# حلقه روی تمام نظرات #}
+                        {% for testimonial in testimonials %}
+                        {# هر اسلاید نظر با عرض محدود و وسط‌چین #}
+                        <div class="bix-testimonials-inner max-w-[900px] m-auto max-[1399px]:max-w-[800px]">
+                            <div class="flex flex-wrap w-full">
+                                {# ستون تصویر مشتری #}
+                                <div class="min-[768px]:w-[33.33%] w-full px-[12px]">
+                                    <div class="testimonials-image relative max-[767px]:w-full max-[767px]:mb-[20px] max-[767px]:flex max-[767px]:justify-center">
+                                        {% if testimonial.customer_photo %}
+                                            <img src="{{ testimonial.customer_photo.url }}" alt="عکس {{ testimonial.customer_name }}" class="w-full rounded-[20px] max-[767px]:max-w-[80px]">
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                {# ستون اطلاعات و متن نظر مشتری #}
+                                <div class="min-[768px]:w-[66.66%] w-full px-[12px]">
+                                    <div class="testimonials-contact h-full flex flex-col justify-end">
+                                        {# نام مشتری #}
+                                        <h4 class="mb-[8px] font-montserrat text-[20px] text-[#111a24] font-semibold leading-[1.2] tracking-[0.03rem] max-[767px]:mb-[4px] max-[767px]:text-[18px] max-[767px]:text-center">
+                                            {{ testimonial.customer_name }}
+                                        </h4>
+                                        {# حوزه فعالیت مشتری #}
+                                        <span class="font-montserrat font-normal text-[16px] leading-[26px] tracking-[0.02rem] text-[#999] max-[767px]:text-[14px] max-[767px]:text-center">
+                                            ({{ testimonial.customer_area_activity }})
+                                        </span>
+                                        {# متن نظر مشتری در کادر با حاشیه #}
+                                        <div class="inner-contact mt-[10px] border-[1px] border-solid border-[#111a24] p-[20px] bg-[#fff] rounded-[20px]">
+                                            <p class="m-[0] font-montserrat text-[14px] text-[#495461] font-normal leading-[26px] tracking-[0.03rem]">
+                                                {{ testimonial.description }}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {# در صورت نبود نظر، پیام مناسب نمایش داده می‌شود #}
+                        {% empty %}
+                        <div class="text-center text-gray-500 py-10 w-full">
+                            <p>هیچ نظری ثبت نشده است.</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

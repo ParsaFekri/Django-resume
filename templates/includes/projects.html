@@ -1,0 +1,93 @@
+{# بارگذاری فایل‌های استاتیک برای دسترسی به تصاویر و منابع #}
+{% load static %}
+
+{# بخش پروژه‌ها - نمایش نمونه کارها با فیلتر دسته‌بندی #}
+<section class="section-projects py-[50px] max-[991px]:py-[40px] max-[767px]:py-[35px]" id="projects">
+    {# کانتینر اصلی با عرض واکنش‌گرا #}
+    <div class="flex flex-wrap justify-between relative items-center mx-auto min-[1400px]:max-w-[1320px] min-[1200px]:max-w-[1140px] min-[992px]:max-w-[960px] min-[768px]:max-w-[720px] min-[576px]:max-w-[540px]">
+        <div class="flex flex-wrap w-full">
+            {# بخش عنوان و خط تزئینی بالای پروژه‌ها #}
+            <div class="w-full px-[12px]">
+                {# عنوان بخش «ویژه پروژه‌ها» #}
+                <div class="bix-banner mb-[30px] flex justify-center text-center max-[1199px]:mb-[25px] max-[767px]:mb-[20px]" data-aos="fade-up" data-aos-duration="2000" data-aos-delay="400">
+                    <h4 class="font-montserrat text-[36px] font-bold text-[#111a24] tracking-[0.03rem] leading-[1.2] max-[1199px]:text-[32px] max-[767px]:text-[28px] max-[575px]:text-[24px]">ویژه<span class="text-[#f41a4a]"> پروژه‌ ها  </span></h4>
+                </div>
+                {# خط تزئینی زیر عنوان بخش #}
+                <div class="bix-banner-line mb-[110px]" data-aos="fade-up" data-aos-duration="2000" data-aos-delay="600">
+                    <span class="inner-border relative flex justify-center"></span>
+                </div>
+            </div>
+            {# بخش محتوای پروژه‌ها شامل فیلترها و شبکه آیتم‌ها #}
+            <div class="w-full projects-content">
+                {# بخش دکمه‌های فیلتر دسته‌بندی پروژه‌ها #}
+                <div class="controls bix-projects-tabs px-[12px] flex flex-col items-center" data-aos="fade-up" data-aos-duration="2000" data-aos-delay="400">
+                    {# لیست دکمه‌های فیلتر شامل «همه» و دسته‌بندی‌های پویا #}
+                    <ul id="filters" class="clearfix mb-[30px] p-[5px] flex justify-center flex-wrap bg-[#f7f5fb] items-center border-[1px] border-solid border-[#1b1c20] rounded-[25px]">
+                        {# دکمه فیلتر «همه» که به‌صورت پیش‌فرض فعال است #}
+                        <li class="filter m-[5px] py-[5px] px-[15px] transition-all duration-[0.25s] ease-out border-[0] rounded-[15px] font-montserrat text-[14px] leading-[26px] tracking-[0.03rem] text-[#111a24] cursor-pointer active" data-filter="all">همه</li>
+                        
+                        {# حلقه روی دسته‌بندی‌ها برای ساخت دکمه فیلتر #}
+                        {% for category in categories %}
+                            <li class="filter m-[5px] py-[5px] px-[15px] transition-all duration-[0.25s] ease-out border-[0] rounded-[15px] font-montserrat text-[14px] leading-[26px] tracking-[0.03rem] text-[#111a24] cursor-pointer" data-filter=".{{ category.slug }}">{{ category.name }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {# شبکه آیتم‌های پروژه #}
+                <div class="item-grid" data-aos="fade-up" data-aos-duration="2000" data-aos-delay="600">
+                    <div class="flex flex-wrap w-full mb-[-24px]">
+                        
+                        {# حلقه روی تمام آیتم‌های نمونه کار #}
+                        {% for item in portfolio_items %}
+                            {# ستون هر پروژه با کلاس‌های دسته‌بندی برای فیلتر شدن #}
+                            <div class="min-[1200px]:w-[33.33%] min-[768px]:w-[50%] w-full px-[12px] mb-[24px] item {% for cat in item.categories.all %}{{ cat.slug }} {% endfor %}">
+                                <div class="bix-project-card">
+                                    {# بخش تصویر پروژه با افکت هاور و لینک به گالری Fancybox #}
+                                    <div class="project-image relative px-[30px] pb-[30px] overflow-hidden rounded-[30px] z-[1] max-[480px]:px-[20px] max-[480px]:pb-[20px]">
+                                        {% if item.main_picture %}
+                                            <a href="{{ item.main_picture.url }}" data-fancybox="gallery" class="flex rounded-[30px] overflow-hidden">
+                                                {# لایه پوششی روی تصویر که با هاور نمایان می‌شود #}
+                                                <div class="overlay-project-card transition-all duration-[0.3s] ease-in-out opacity-[0] w-[calc(100%-60px)] h-[calc(100%-30px)] absolute top-[0] right-[30px] rounded-[30px] flex items-center justify-center bg-[#00000080] z-[45] overflow-hidden max-[480px]:p-[0] max-[480px]:w-[calc(100%-40px)] max-[480px]:h-[calc(100%-20px)] max-[480px]:top-[0] max-[480px]:bottom-[0] max-[480px]:right-[20px] max-[480px]:left-[20px]"></div>
+                                                {# تصویر بندانگشتی پروژه #}
+                                                {% if item.thumbnail_picture %}
+                                                    <img src="{{ item.thumbnail_picture.url }}" alt="{{ item.title }}" class="transition-all duration-[0.3s] ease-in-out w-full">
+                                                {% endif %}
+                                            </a>
+                                        {% endif %}
+                                    </div>
+                                    {# بخش اطلاعات پروژه شامل عنوان، دسته‌بندی و توضیحات #}
+                                    <div class="project-contact pt-[170px] pb-[30px] px-[30px] mt-[-175px] relative z-[0] border-[1px] border-solid border-[#1b1c20] rounded-[30px] max-[480px]:pb-[20px] max-[480px]:px-[20px]">
+                                        {# عنوان پروژه با لینک به صفحه جزئیات یا لینک خارجی #}
+                                        <h5 class="mb-[2px] text-[18px] text-[#111a24] tracking-[0.03rem] leading-[1.2] font-medium">
+                                            <a href="{% if item.link %}{{ item.link }}{% else %}#{% endif %}" class="transition-all duration-[0.3s] ease-in-out font-montserrat leading-[26px] tracking-[0.03rem] text-[18px] max-[1399px]:text-[17px] font-semibold text-[#111a24] hover:text-[#f41a4a]">
+                                                {{ item.title }}
+                                            </a>
+                                        </h5>
+                                        
+                                        {# نمایش نام دسته‌بندی‌های پروژه با جداکننده #}
+                                        <span class="font-montserrat font-normal leading-[26px] tracking-[0.02rem] text-[14px] max-[1399px]:text-[14px] text-[#999]">
+                                            {% for cat in item.categories.all %}
+                                                {{ cat.name }}{% if not forloop.last %} | {% endif %}
+                                            {% endfor %}
+                                        </span>
+                                        
+                                        {# توضیحات کوتاه پروژه (محدود به ۲۰ کلمه اول) به همراه لینک «ادامه مطلب» #}
+                                        <p class="mt-[4px] font-montserrat text-[14px] font-normal tracking-[0.03rem] leading-[22px] text-[#495461]">
+                                            {{ item.description|truncatewords:20 }}
+                                            {% if item.link %}
+                                                <a href="{{ item.link }}" class="text-[#111a24] inline-flex font-medium font-montserrat text-[14px] leading-[26px] tracking-[0.03rem]">ادامه مطلب</a>
+                                            {% endif %}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        {# در صورت نبود پروژه، پیام مناسب نمایش داده می‌شود #}
+                        {% empty %}
+                            <div class="w-full text-center text-gray-500 py-10">هیچ پروژه‌ای ثبت نشده است.</div>
+                        {% endfor %}
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

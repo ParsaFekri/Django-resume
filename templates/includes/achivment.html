@@ -1,0 +1,194 @@
+{# بارگذاری فایل‌های استاتیک برای دسترسی به تصاویر و منابع #}
+{% load static %}
+
+{# بخش سوابق تحصیلی   #}
+<section class="section-achievement relative py-[50px] max-[991px]:py-[40px] max-[767px]:py-[35px]" id="bixexperience">
+    {# کانتینر اصلی با عرض واکنش‌گرا #}
+    <div class="flex flex-wrap justify-between relative items-center mx-auto min-[1400px]:max-w-[1320px] min-[1200px]:max-w-[1140px] min-[992px]:max-w-[960px] min-[768px]:max-w-[720px] min-[576px]:max-w-[540px]">
+        <div class="flex flex-wrap w-full">
+            {# بخش عنوان و خط تزئینی بالای تایم‌لاین #}
+            <div class="w-full px-[12px]">
+                {# عنوان «سابقه تحصیلی و کاری» با کلمات رنگی #}
+                <div class="bix-banner mb-[30px] flex justify-center text-center max-[1199px]:mb-[25px] max-[767px]:mb-[20px]" data-aos="fade-up" data-aos-duration="2000" data-aos-delay="400">
+                    <h4 class="font-montserrat text-[36px] font-bold text-[#111a24] tracking-[0.03rem] leading-[1.2] max-[1199px]:text-[32px] max-[767px]:text-[28px] max-[575px]:text-[24px]">
+                        سابقه
+                        <span class="text-[#f41a4a]">تحصیلی</span>
+                    </h4>
+                </div>
+                {# خط تزئینی زیر عنوان #}
+                <div class="bix-banner-line mb-[110px]" data-aos="fade-up" data-aos-duration="2000" data-aos-delay="600">
+                    <span class="inner-border relative flex justify-center"></span>
+                </div>
+            </div>
+            {# بخش اصلی تایم‌لاین سوابق #}
+            <div class="w-full px-[12px]">
+                <div class="bix-activity-tabs flex flex-col items-center">
+                    {# کانتینر تایم‌لاین (جهت LTR برای چیدمان ستونی صحیح) #}
+                    <div class="bix-achievement relative w-full" style="direction: ltr;">
+                        {# خط عمودی وسط تایم‌لاین (در موبایل پنهان می‌شود) #}
+                        <div class="absolute top-[0] bottom-[0] left-[50%] translate-x-[-50%] w-[1px] bg-[#111a24] max-[767px]:hidden"></div>
+                        {# حلقه روی تمام سوابق تحصیلی/کاری #}
+                        {% for experience in education_experience %}
+                            {# ردیف هر سابقه با شبکه دو ستونی #}
+                            <div class="relative grid grid-cols-2 w-full mb-[30px] last:mb-[0] max-[767px]:block">
+                                {# اگر شماره سابقه زوج باشد، کارت در ستون راست قرار می‌گیرد #}
+                                {% if forloop.counter0|divisibleby:2 %}
+                                    <div class="col-start-2 col-end-3 pl-[30px] max-[767px]:w-full max-[767px]:p-[0]" style="direction: rtl;">
+                                        {# کارت سابقه در سمت راست #}
+                                        <div class="bix-achievement-box border-[1px] border-solid border-[#111a24] p-[30px] rounded-[30px] bg-[#f7f5fb] relative max-[767px]:mt-[12px] max-[767px]:mb-[24px]" data-aos="fade-up" data-aos-duration="2000" data-aos-delay="400">
+                                            {# خط افقی اتصال کارت به خط وسط #}
+                                            <div class="absolute top-[50%] left-[-30px] translate-y-[-50%] w-[30px] h-[1px] bg-[#111a24] max-[767px]:hidden"></div>
+                                            {# برچسب سال شروع تا پایان سابقه #}
+                                            <div class="achievement-year absolute top-[50%] left-[-83px] translate-y-[-50%] z-[2] max-[767px]:top-[-13px] max-[767px]:left-[45px] max-[767px]:translate-y-[0]">
+                                                <span class="bg-[#111a24] text-[#fff] border-[1px] border-solid border-[#111a24] rounded-[10px] leading-[1] py-[3px] px-[10px] font-montserrat font-normal tracking-[0.02rem] text-[14px] whitespace-nowrap">
+                                                    {{ experience.start_year }}-{{ experience.end_year }}
+                                                </span>
+                                            </div>
+                                            {# عنوان سابقه و زیرعنوان (مثلاً نام دانشگاه یا شرکت) #}
+                                            <h4 class="mb-[8px] font-montserrat text-[18px] font-semibold leading-[26px] text-[#111a24] tracking-[0.03rem] max-[575px]:text-[16px] max-[575px]:leading-[25px]">
+                                                {{ experience.university }}
+                                                {% comment %} <span class="text-[15px] text-[#555]">
+                                                    - {{ experience.subtitle }}ج
+                                                </span> {% endcomment %}
+                                            </h4>
+                                            {# توضیحات سابقه #}
+                                            <p class="overflow-hidden text-ellipsis flex m-[0] font-montserrat text-[14px] text-[#495461] font-normal leading-[26px] tracking-[0.03rem]">{{ experience.description }}</p>
+                                        </div>
+                                    </div>
+                                {# در غیر این صورت (شماره فرد)، کارت در ستون چپ قرار می‌گیرد #}
+                                {% else %}
+                                    <div class="col-start-1 col-end-2 pr-[30px] max-[767px]:w-full max-[767px]:p-[0]" style="direction: rtl;">
+                                        {# کارت سابقه در سمت چپ #}
+                                        <div class="bix-achievement-box border-[1px] border-solid border-[#111a24] p-[30px] rounded-[30px] bg-[#f7f5fb] relative max-[767px]:mt-[12px] max-[767px]:mb-[24px]" data-aos="fade-up" data-aos-duration="2000" data-aos-delay="500">
+                                            {# خط افقی اتصال کارت به خط وسط #}
+                                            <div class="absolute top-[50%] right-[-30px] translate-y-[-50%] w-[30px] h-[1px] bg-[#111a24] max-[767px]:hidden"></div>
+                                            {# برچسب سال شروع تا پایان سابقه #}
+                                            <div class="achievement-year absolute top-[50%] right-[-83px] translate-y-[-50%] z-[2] max-[767px]:top-[-13px] max-[767px]:left-[45px] max-[767px]:right-auto max-[767px]:translate-y-[0]">
+                                                <span class="bg-[#111a24] text-[#fff] border-[1px] border-solid border-[#111a24] rounded-[10px] leading-[1] py-[3px] px-[10px] font-montserrat font-normal tracking-[0.02rem] text-[14px] whitespace-nowrap">
+                                                    {{ experience.start_year }}-{{ experience.end_year }}
+                                                </span>
+                                            </div>
+                                            {# عنوان سابقه و زیرعنوان #}
+                                            <h4 class="mb-[8px] font-montserrat text-[18px] font-semibold leading-[26px] text-[#111a24] tracking-[0.03rem] max-[575px]:text-[16px] max-[575px]:leading-[25px]">
+                                                {{ experience.university }}
+                                                {% comment %} <span class="text-[15px] text-[#555]"> - {{ experience.subtitle }}</span> {% endcomment %}
+                                            </h4>
+                                            {# توضیحات سابقه #}
+                                            <p class="overflow-hidden text-ellipsis flex m-[0] font-montserrat text-[14px] text-[#495461] font-normal leading-[26px] tracking-[0.03rem]">
+                                                {{ experience.description }}
+                                            </p>
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {# در صورت نبود سابقه، پیام مناسب نمایش داده می‌شود #}
+                        {% empty %}
+                            <div class="w-full text-center text-gray-500 py-10" style="direction: rtl;">
+                                <p>
+                                    هیچ سابقه کاری یا تحصیلی ثبت نشده است.
+                                    لطفاً از پنل ادمین سوابق را اضافه کنید.
+                                </p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# بخش سوابق کاری#}
+<section class="section-achievement relative py-[50px] max-[991px]:py-[40px] max-[767px]:py-[35px]" id="bixexperience">
+    {# کانتینر اصلی با عرض واکنش‌گرا #}
+    <div class="flex flex-wrap justify-between relative items-center mx-auto min-[1400px]:max-w-[1320px] min-[1200px]:max-w-[1140px] min-[992px]:max-w-[960px] min-[768px]:max-w-[720px] min-[576px]:max-w-[540px]">
+        <div class="flex flex-wrap w-full">
+            {# بخش عنوان و خط تزئینی بالای تایم‌لاین #}
+            <div class="w-full px-[12px]">
+                {# عنوان «سابقه تحصیلی و کاری» با کلمات رنگی #}
+                <div class="bix-banner mb-[30px] flex justify-center text-center max-[1199px]:mb-[25px] max-[767px]:mb-[20px]" data-aos="fade-up" data-aos-duration="2000" data-aos-delay="400">
+                    <h4 class="font-montserrat text-[36px] font-bold text-[#111a24] tracking-[0.03rem] leading-[1.2] max-[1199px]:text-[32px] max-[767px]:text-[28px] max-[575px]:text-[24px]">
+                        سابقه
+                        <span class="text-[#f41a4a]">کاری</span>
+                    </h4>
+                </div>
+                {# خط تزئینی زیر عنوان #}
+                <div class="bix-banner-line mb-[110px]" data-aos="fade-up" data-aos-duration="2000" data-aos-delay="600">
+                    <span class="inner-border relative flex justify-center"></span>
+                </div>
+            </div>
+            {# بخش اصلی تایم‌لاین سوابق #}
+            <div class="w-full px-[12px]">
+                <div class="bix-activity-tabs flex flex-col items-center">
+                    {# کانتینر تایم‌لاین (جهت LTR برای چیدمان ستونی صحیح) #}
+                    <div class="bix-achievement relative w-full" style="direction: ltr;">
+                        {# خط عمودی وسط تایم‌لاین (در موبایل پنهان می‌شود) #}
+                        <div class="absolute top-[0] bottom-[0] left-[50%] translate-x-[-50%] w-[1px] bg-[#111a24] max-[767px]:hidden"></div>
+                        {# حلقه روی تمام سوابق تحصیلی/کاری #}
+                        {% for experience in work_experience %}
+                            {# ردیف هر سابقه با شبکه دو ستونی #}
+                            <div class="relative grid grid-cols-2 w-full mb-[30px] last:mb-[0] max-[767px]:block">
+                                {# اگر شماره سابقه زوج باشد، کارت در ستون راست قرار می‌گیرد #}
+                                {% if forloop.counter0|divisibleby:2 %}
+                                    <div class="col-start-2 col-end-3 pl-[30px] max-[767px]:w-full max-[767px]:p-[0]" style="direction: rtl;">
+                                        {# کارت سابقه در سمت راست #}
+                                        <div class="bix-achievement-box border-[1px] border-solid border-[#111a24] p-[30px] rounded-[30px] bg-[#f7f5fb] relative max-[767px]:mt-[12px] max-[767px]:mb-[24px]" data-aos="fade-up" data-aos-duration="2000" data-aos-delay="400">
+                                            {# خط افقی اتصال کارت به خط وسط #}
+                                            <div class="absolute top-[50%] left-[-30px] translate-y-[-50%] w-[30px] h-[1px] bg-[#111a24] max-[767px]:hidden"></div>
+                                            {# برچسب سال شروع تا پایان سابقه #}
+                                            <div class="achievement-year absolute top-[50%] left-[-83px] translate-y-[-50%] z-[2] max-[767px]:top-[-13px] max-[767px]:left-[45px] max-[767px]:translate-y-[0]">
+                                                <span class="bg-[#111a24] text-[#fff] border-[1px] border-solid border-[#111a24] rounded-[10px] leading-[1] py-[3px] px-[10px] font-montserrat font-normal tracking-[0.02rem] text-[14px] whitespace-nowrap">
+                                                    {{ experience.start_year }}-{{ experience.end_year }}
+                                                </span>
+                                            </div>
+                                            {# عنوان سابقه و زیرعنوان (مثلاً نام دانشگاه یا شرکت) #}
+                                            <h4 class="mb-[8px] font-montserrat text-[18px] font-semibold leading-[26px] text-[#111a24] tracking-[0.03rem] max-[575px]:text-[16px] max-[575px]:leading-[25px]">
+                                                {{ experience.company }}
+                                                {% comment %} <span class="text-[15px] text-[#555]">
+                                                    - {{ experience.subtitle }}ج
+                                                </span> {% endcomment %}
+                                            </h4>
+                                            {# توضیحات سابقه #}
+                                            <p class="overflow-hidden text-ellipsis flex m-[0] font-montserrat text-[14px] text-[#495461] font-normal leading-[26px] tracking-[0.03rem]">{{ experience.description }}</p>
+                                        </div>
+                                    </div>
+                                {# در غیر این صورت (شماره فرد)، کارت در ستون چپ قرار می‌گیرد #}
+                                {% else %}
+                                    <div class="col-start-1 col-end-2 pr-[30px] max-[767px]:w-full max-[767px]:p-[0]" style="direction: rtl;">
+                                        {# کارت سابقه در سمت چپ #}
+                                        <div class="bix-achievement-box border-[1px] border-solid border-[#111a24] p-[30px] rounded-[30px] bg-[#f7f5fb] relative max-[767px]:mt-[12px] max-[767px]:mb-[24px]" data-aos="fade-up" data-aos-duration="2000" data-aos-delay="500">
+                                            {# خط افقی اتصال کارت به خط وسط #}
+                                            <div class="absolute top-[50%] right-[-30px] translate-y-[-50%] w-[30px] h-[1px] bg-[#111a24] max-[767px]:hidden"></div>
+                                            {# برچسب سال شروع تا پایان سابقه #}
+                                            <div class="achievement-year absolute top-[50%] right-[-83px] translate-y-[-50%] z-[2] max-[767px]:top-[-13px] max-[767px]:left-[45px] max-[767px]:right-auto max-[767px]:translate-y-[0]">
+                                                <span class="bg-[#111a24] text-[#fff] border-[1px] border-solid border-[#111a24] rounded-[10px] leading-[1] py-[3px] px-[10px] font-montserrat font-normal tracking-[0.02rem] text-[14px] whitespace-nowrap">
+                                                    {{ experience.start_year }}-{{ experience.end_year }}
+                                                </span>
+                                            </div>
+                                            {# عنوان سابقه و زیرعنوان #}
+                                            <h4 class="mb-[8px] font-montserrat text-[18px] font-semibold leading-[26px] text-[#111a24] tracking-[0.03rem] max-[575px]:text-[16px] max-[575px]:leading-[25px]">
+                                                {{ experience.company }}
+                                                {% comment %} <span class="text-[15px] text-[#555]"> - {{ experience.subtitle }}</span> {% endcomment %}
+                                            </h4>
+                                            {# توضیحات سابقه #}
+                                            <p class="overflow-hidden text-ellipsis flex m-[0] font-montserrat text-[14px] text-[#495461] font-normal leading-[26px] tracking-[0.03rem]">
+                                                {{ experience.description }}
+                                            </p>
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {# در صورت نبود سابقه، پیام مناسب نمایش داده می‌شود #}
+                        {% empty %}
+                            <div class="w-full text-center text-gray-500 py-10" style="direction: rtl;">
+                                <p>
+                                    هیچ سابقه کاری یا تحصیلی ثبت نشده است.
+                                    لطفاً از پنل ادمین سوابق را اضافه کنید.
+                                </p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,3 +1,158 @@
+{# بارگذاری فایل‌های استاتیک برای دسترسی به منابع #}
 {% load static %}
 
-modal_hire
+{# استایل داخلی برای مشخص کردن تب فعال در مودال استخدام #}
+<style>
+    /* استایل داخلی برای دور مشکی تب فعال */
+    .bix-tab-popup.active {
+        border: 2px solid #111a24 !important;
+        border-radius: 15px;
+        background-color: #f7f5fb;
+    }
+    .bix-tab-popup.active a {
+        color: #111a24 !important;
+    }
+</style>
+
+{# لایه تاریک پشت مودال که هنگام باز شدن مودال نمایش داده می‌شود #}
+<div class="bix-modal-overlay w-full h-screen hidden fixed top-0 left-0 z-[50] bg-[#00000080] blur-[2px]"></div>
+
+{# کانتینر اصلی مودال استخدام - در وسط صفحه قرار می‌گیرد و واکنش‌گراست #}
+<div class="bix-modal hidden fixed top-1/2 left-1/2 z-[51] w-full max-w-[95%] sm:max-w-[450px] md:max-w-[500px] -translate-x-1/2 -translate-y-1/2">
+    {# محتوای مودال با پس‌زمینه سفید، گوشه‌های گرد و اسکرول عمودی در صورت نیاز #}
+    <div class="modal-content p-[15px] sm:p-[20px] bg-[#fff] rounded-[30px] relative overflow-hidden max-h-[95vh] overflow-y-auto">
+        <div class="modal-body">
+            <div class="bix-contact-tabs">
+                {# تب‌های مودال: انتخاب بین حالت «فریلنسر» و «شغل» #}
+                <ul class="nav nav-tabs mb-[20px] inline-flex justify-center items-center bg-[#fff] border-[1px] border-solid border-[#111a24] rounded-[25px] w-full sm:w-auto">
+                    {# تب فریلنسر (به‌صورت پیش‌فرض فعال) #}
+                    <li class="bix-tab-popup nav-item m-[8px] sm:m-[10px] active flex-1 sm:flex-none" data-tab="freelancer">
+                        <a href="javascript:void(0)" class="py-[5px] px-[12px] sm:px-[15px] rounded-[15px] capitalize font-medium text-[14px] sm:text-[16px] block text-center">فریلنسر</a>
+                    </li>
+                    {# تب شغل #}
+                    <li class="bix-tab-popup nav-item m-[8px] sm:m-[10px] flex-1 sm:flex-none" data-tab="job">
+                        <a href="javascript:void(0)" class="py-[5px] px-[12px] sm:px-[15px] rounded-[15px] capitalize font-medium text-[14px] sm:text-[16px] block text-center">شغل</a>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+
+                    {# پنل تب فریلنسر: فرم درخواست همکاری به‌عنوان فریلنسر #}
+                    <div class="tab-contact-pane tab-popup tab-active-popup" id="pane-freelancer">
+                        <form id="contact-form" method="post" action="{% url 'core:contact' %}">
+                            {# توکن امنیتی CSRF برای جلوگیری از حملات #}
+                            {% csrf_token %}
+                            {# فیلد ورودی نام #}
+                            <div class="form-group mb-[10px]">
+                                <input type="text" name="Name" placeholder="نام" class="w-full h-[44px] sm:h-[50px] p-[12px] sm:p-[15px] border-[1px] border-solid border-[#eae8ef] outline-[0] rounded-[20px] text-[14px] sm:text-[16px]">
+                            </div>
+                            {# فیلد ورودی ایمیل #}
+                            <div class="form-group mb-[10px]">
+                                <input type="email" name="Email" placeholder="ایمیل" class="w-full h-[44px] sm:h-[50px] p-[12px] sm:p-[15px] border-[1px] border-solid border-[#eae8ef] outline-[0] rounded-[20px] text-[14px] sm:text-[16px]">
+                            </div>
+                            {# انتخاب نوع نرخ: ثابت یا ساعتی #}
+                            <div class="form-group mb-[10px]">
+                                <select name="rate_type" class="form-select w-full h-[44px] sm:h-[50px] p-[12px] sm:p-[15px] border-[1px] border-solid border-[#eae8ef] outline-[0] rounded-[20px] text-[14px] sm:text-[16px] bg-white">
+                                    <option value="fixed">نرخ ثابت</option>
+                                    <option value="hourly">نرخ ساعتی</option>
+                                </select>
+                            </div>
+                            {# فیلد پیشنهاد ویژه #}
+                            <div class="form-group mb-[10px]">
+                                <input name="special_offer" placeholder="پیشنهاد ویژه ..." class="w-full h-[44px] sm:h-[50px] p-[12px] sm:p-[15px] border-[1px] border-solid border-[#eae8ef] outline-[0] rounded-[20px] text-[14px] sm:text-[16px]">
+                            </div>
+                            {# متن نامه پیشنهاد #}
+                            <div class="form-group mb-[10px]">
+                                <textarea name="your-comment" placeholder="نامه پیشنهاد" class="w-full h-auto p-[12px] sm:p-[15px] border-[1px] border-solid border-[#eae8ef] outline-[0] rounded-[20px] text-[14px] sm:text-[16px] min-h-[100px]"></textarea>
+                            </div>
+                            {# دکمه‌های ارسال و بستن فرم فریلنسر #}
+                            <div class="bix-review-buttons flex flex-wrap justify-center gap-[8px] sm:gap-[10px] max-[480px]:flex-col max-[480px]:items-stretch">
+                                <button type="submit" class="bix-button transition-all duration-[0.3s] ease-in-out py-[10px] px-[15px] font-montserrat text-[14px] font-semibold leading-[1.2] capitalize bg-[#fff] text-[#111a24] border-[1px] border-solid border-[#111a24] rounded-[15px] hover:bg-[#f41a4a] hover:border-[#f41a4a] hover:text-[#fff] w-full sm:w-auto">ارسال</button>
+                                <button type="button" class="bix-button bix-close-modal transition-all duration-[0.3s] ease-in-out py-[10px] px-[15px] font-montserrat text-[14px] font-semibold leading-[1.2] capitalize bg-[#fff] text-[#111a24] border-[1px] border-solid border-[#111a24] rounded-[15px] hover:bg-[#f41a4a] hover:border-[#f41a4a] hover:text-[#fff] w-full sm:w-auto">بستن</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    {# پنل تب شغل: فرم درخواست همکاری به‌عنوان کارمند (به‌صورت پیش‌فرض مخفی) #}
+                    <div class="tab-contact-pane tab-popup" id="pane-job" style="display: none;">
+                        <form method="post" action="{% url 'core:contact' %}">
+                            {# توکن امنیتی CSRF #}
+                            {% csrf_token %}
+                            {# فیلد ورودی نام #}
+                            <div class="form-group mb-[10px]">
+                                <input type="text" name="Name" placeholder="نام" class="w-full h-[44px] sm:h-[50px] p-[12px] sm:p-[15px] border-[1px] border-solid border-[#eae8ef] outline-[0] rounded-[20px] text-[14px] sm:text-[16px]">
+                            </div>
+                            {# فیلد ورودی ایمیل #}
+                            <div class="form-group mb-[10px]">
+                                <input type="email" name="Email" placeholder="ایمیل" class="w-full h-[44px] sm:h-[50px] p-[12px] sm:p-[15px] border-[1px] border-solid border-[#eae8ef] outline-[0] rounded-[20px] text-[14px] sm:text-[16px]">
+                            </div>
+                            {# انتخاب نوع شغل: مجازی یا اداری #}
+                            <div class="form-group mb-[10px]">
+                                <select name="job_type" class="form-select w-full h-[44px] sm:h-[50px] p-[12px] sm:p-[15px] border-[1px] border-solid border-[#eae8ef] outline-[0] rounded-[20px] text-[14px] sm:text-[16px] bg-white">
+                                    <option value="remote">شغل مجازی</option>
+                                    <option value="office">شغل اداری</option>
+                                </select>
+                            </div>
+                            {# فیلد حقوق پیشنهادی #}
+                            <div class="form-group mb-[10px]">
+                                <input name="salary_suggestion" placeholder="حقوق پیشنهادی ..." class="w-full h-[44px] sm:h-[50px] p-[12px] sm:p-[15px] border-[1px] border-solid border-[#eae8ef] outline-[0] rounded-[20px] text-[14px] sm:text-[16px]">
+                            </div>
+                            {# متن نامه پیشنهاد #}
+                            <div class="form-group mb-[10px]">
+                                <textarea name="your-comment" placeholder="نامه پیشنهاد" class="w-full h-auto p-[12px] sm:p-[15px] border-[1px] border-solid border-[#eae8ef] outline-[0] rounded-[20px] text-[14px] sm:text-[16px] min-h-[100px]"></textarea>
+                            </div>
+                            {# دکمه‌های ارسال و بستن فرم شغل #}
+                            <div class="bix-review-buttons flex flex-wrap justify-center gap-[8px] sm:gap-[10px] max-[480px]:flex-col max-[480px]:items-stretch">
+                                <button type="submit" class="bix-button transition-all duration-[0.3s] ease-in-out py-[10px] px-[15px] font-montserrat text-[14px] font-semibold leading-[1.2] capitalize bg-[#fff] text-[#111a24] border-[1px] border-solid border-[#111a24] rounded-[15px] hover:bg-[#f41a4a] hover:border-[#f41a4a] hover:text-[#fff] w-full sm:w-auto">ارسال</button>
+                                <button type="button" class="bix-button bix-close-modal transition-all duration-[0.3s] ease-in-out py-[10px] px-[15px] font-montserrat text-[14px] font-semibold leading-[1.2] capitalize bg-[#fff] text-[#111a24] border-[1px] border-solid border-[#111a24] rounded-[15px] hover:bg-[#f41a4a] hover:border-[#f41a4a] hover:text-[#fff] w-full sm:w-auto">بستن</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# اسکریپت جاوااسکریپت برای مدیریت تب‌های مودال استخدام #}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const tabs = document.querySelectorAll(".bix-tab-popup");
+    const panes = {
+        freelancer: document.getElementById("pane-freelancer"),
+        job: document.getElementById("pane-job")
+    };
+
+    function switchTab(type) {
+        Object.keys(panes).forEach(function (key) {
+            if (panes[key]) {
+                panes[key].classList.remove("tab-active-popup");
+            }
+        });
+
+        tabs.forEach(function (tab) {
+            tab.classList.remove("active");
+        });
+
+        if (panes[type]) {
+            panes[type].classList.add("tab-active-popup");
+        }
+
+        tabs.forEach(function (tab) {
+            if (tab.dataset.tab === type) {
+                tab.classList.add("active");
+            }
+        });
+    }
+
+    tabs.forEach(function (tab) {
+        tab.addEventListener("click", function (e) {
+            e.preventDefault();
+            switchTab(this.dataset.tab);
+        });
+    });
+
+    switchTab("freelancer");
+});
+</script>
