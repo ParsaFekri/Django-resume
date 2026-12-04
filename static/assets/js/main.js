@@ -1,4 +1,3 @@
-/* main js */
 (function ($) {
     "use strict";
 
@@ -86,7 +85,9 @@
     // Bind click handler to menu items
     menuItems.on("click", function (e) {
         var href = $(this).attr("href"),
-            offsetTop = href === "#" ? 0 : $(href).offset().top - topMenuHeight + 1;
+            target = href === "#" ? null : $(href);
+        if (target && !target.length) { return; }
+        var offsetTop = target ? target.offset().top - topMenuHeight + 1 : 0;
         $('html, body').stop().animate({
             scrollTop: offsetTop
         }, 300);
@@ -130,18 +131,11 @@
 
                 $(el).css({
                     '-webkit-transform': translate,
-                    'transform': translate,
-                    'moz-transform': translate
+                    'transform': translate
                 });
             });
         });
     }
-    var forEach = function (array, callback, scope) {
-        for (var i = 0; i < array.length; i++) {
-            callback.call(scope, i, array[i]);
-        }
-    };
-
     /* Portfolio */
     $(function () {
         var filterList = {
@@ -237,18 +231,21 @@
 
     /* Footer Date */
     var date = new Date().getFullYear();
-    document.getElementById("copyright_year").innerHTML = date;
+    document.getElementById("copyright_year").textContent = date;
 
     /* Skill Progress */
+    var forEach = function (array, callback, scope) {
+        for (var i = 0; i < array.length; i++) {
+            callback.call(scope, i, array[i]);
+        }
+    };
+
     var progress = $('#progress');
+    var skillsFilled = false;
     $(window).scroll(function () {
-        var a = 0;
-        var b = 0;
-        var oTop = 0;
         if (progress.length) {
             var oTop = progress.offset().top - window.innerHeight;
-            if (b == 0 && $(window).scrollTop() > oTop) {
-
+            if (!skillsFilled && $(window).scrollTop() > oTop) {
                 var max = -219.99078369140625;
                 forEach(document.querySelectorAll('.progress'), function (index, value) {
                     var percent = value.getAttribute('data-progress');
@@ -256,7 +253,7 @@
                     value.querySelector('.value').innerHTML = percent + '%';
                 });
 
-                b = 1;
+                skillsFilled = true;
             }
         }
     });
@@ -275,7 +272,7 @@
 
     /* color show */
     $(".bix-color li").on("click", function () {
-        $("li").removeClass("active-variant");
+        $(".bix-color li").removeClass("active-variant");
         $(this).addClass("active-variant");
     });
 
@@ -283,74 +280,13 @@
         $("#add_class").remove();
     });
 
-    $(".color-1").on("click", function () {
-        $("#add_class").remove();
-        $("head").append(
-            '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/color-1.css" id="add_class">'
-        );
-    });
-    $(".color-2").on("click", function () {
-        $("#add_class").remove();
-        $("head").append(
-            '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/color-2.css" id="add_class">'
-        );
-    });
-    $(".color-3").on("click", function () {
-        $("#add_class").remove();
-        $("head").append(
-            '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/color-3.css" id="add_class">'
-        );
-    });
-    $(".color-4").on("click", function () {
-        $("#add_class").remove();
-        $("head").append(
-            '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/color-4.css" id="add_class">'
-        );
-    });
-    $(".color-5").on("click", function () {
-        $("#add_class").remove();
-        $("head").append(
-            '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/color-5.css" id="add_class">'
-        );
-    });
-    $(".color-6").on("click", function () {
-        $("#add_class").remove();
-        $("head").append(
-            '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/color-6.css" id="add_class">'
-        );
-    });
-    $(".color-7").on("click", function () {
-        $("#add_class").remove();
-        $("head").append(
-            '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/color-7.css" id="add_class">'
-        );
-    });
-    $(".color-8").on("click", function () {
-        $("#add_class").remove();
-        $("head").append(
-            '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/color-8.css" id="add_class">'
-        );
-    });
-    $(".color-9").on("click", function () {
-        $("#add_class").remove();
-        $("head").append(
-            '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/color-9.css" id="add_class">'
-        );
-    });
-
-    /* RTL-LTR Modes */
-    $(".bix-tools-rtl .bix-tools-item").on("click", function () {
-        $(".active-mode").removeClass("active-mode");
-        $(this).addClass("active-mode");
-    });
-    $(".ltr").on("click", function () {
-        $("#add_rtl").remove();
-    });
-    $(".rtl").on("click", function () {
-        $("#add_rtl").remove();
-        $("head").append(
-            '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/rtl.css" id="add_rtl">'
-        );
+    $.each([1, 2, 3, 4, 5, 6, 7, 8, 9], function (_, n) {
+        $(".color-" + n).on("click", function () {
+            $("#add_class").remove();
+            $("head").append(
+                '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/color-' + n + '.css" id="add_class">'
+            );
+        });
     });
 
     /*Dark Light Modes */
@@ -368,28 +304,7 @@
         );
     });
 
-    var forEach = function (array, callback, scope) {
-        for (var i = 0; i < array.length; i++) {
-            callback.call(scope, i, array[i]);
-        }
-    };
-
-    $(document).ready(function () {
-        $('.bix-tab a').click(function () {
-            $(".tab").removeClass('tab-active');
-            $(".tab[data-id='" + $(this).attr('data-id') + "']").addClass("tab-active");
-            $(".bix-tab").removeClass('active');
-            $(this).parent(".bix-tab").addClass('active');
-        });
-        $('.bix-tab-popup a').click(function () {
-            $(".tab-popup").removeClass('tab-active-popup');
-            $(".tab-popup[data-id-popup='" + $(this).attr('data-id-popup') + "']").addClass("tab-active-popup");
-            $(".bix-tab-popup").removeClass('active');
-            $(this).parent(".bix-tab-popup").addClass('active');
-        });
-    });
-
-    /**  Custom Popup  **/
+    /* Hire popup */
     $(".modal-trigger").on("click", function () {
         $(".bix-modal-overlay").fadeIn();
         $(".bix-modal").fadeIn();

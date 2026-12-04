@@ -6,45 +6,6 @@ Version: 1
 Copyright 2024
 
 -----------------------------------------------------------------------------------*/
-/*---------------------------------------------------------------------------------
-    Included CSS INDEX
------------------------------------------------------------------------------------
-
-01. Typography
-
-02. Utilities
-    - mixing
-    - variables
-
-03. components
-    - header
-    - footer
-    - common
-    - tools-sidebar
-
-04. Layout 
-    - hero
-    - achievement
-    - services
-    - testimonials
-    - blog
-    - modal
-
-05. Pages
-    - about
-
------------------------------------------------------------------------------------*/
-/* Typography ( Import Typography ) */
-/*-------------------------------------------------
-  Fonts Family & Style CSS
----------------------------------------------------*/
-/*--  Montserrat font  --*/
-
-/* Utilities ( Import Utilities ) */
-/* mixing */
-/* veriabal */
-/* components ( Import components ) */
-/* common */
 body {
   padding-left: 0 !important;
   font-family: iranyekan;
@@ -197,55 +158,6 @@ h4, h5, h6 {
     Transform: translateY(70px);
   }
 }
-/* single projects */
-.bix-single-projects-sidebar .bix-gallery-card {
-  display: -ms-grid;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, calc(33% - 2px));
-  grid-row-gap: 4px;
-  grid-column-gap: 4px;
-}
-
-.bix-single-projects-contact .bix-product-details .bix-product-details-card:hover {
-  border-color: #1b1c20;
-}
-
-.bix-client .inner-details .client-details p {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-
-.bix-reviews-details .bix-input input::-webkit-input-placeholder, .bix-reviews-details .bix-input textarea::-webkit-input-placeholder {
-  font-size: 14px;
-  font-weight: 400;
-  color: #555;
-}
-
-.bix-reviews-details .bix-input input::-moz-placeholder, .bix-reviews-details .bix-input textarea::-moz-placeholder {
-  font-size: 14px;
-  font-weight: 400;
-  color: #555;
-}
-
-.bix-reviews-details .bix-input input:-ms-input-placeholder, .bix-reviews-details .bix-input textarea:-ms-input-placeholder {
-  font-size: 14px;
-  font-weight: 400;
-  color: #555;
-}
-
-.bix-reviews-details .bix-input input::-ms-input-placeholder, .bix-reviews-details .bix-input textarea::-ms-input-placeholder {
-  font-size: 14px;
-  font-weight: 400;
-  color: #555;
-}
-
-.bix-reviews-details .bix-input input::placeholder,
-.bix-reviews-details .bix-input textarea::placeholder {
-  font-size: 14px;
-  font-weight: 400;
-  color: #555;
-}
 
 /* projects */
 .bix-projects-tabs ul li.active {
@@ -268,11 +180,6 @@ h4, h5, h6 {
   color: #fff;
 }
 
-/* Prices */
-.bix-services-box:hover .services-header {
-  border-color: #1b1c20;
-}
-
 .compensate-for-scrollbar {
   margin-left: 0 !important;
 }
@@ -280,53 +187,6 @@ h4, h5, h6 {
 .item-grid .item {
   display: none;
   overflow: hidden;
-}
-
-/* Faq */
-.bix-accordion-header {
-  line-height: 20px !important;
-}
-.bix-accordion-header:after {
-  -webkit-transform: none;
-          transform: none;
-  background-image: none;
-  content: "-";
-  font-weight: 500;
-  color: #777;
-  font-size: 24px;
-  position: absolute;
-  left: 20px;
-  top: 0;
-  bottom: 0;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-}
-
-.bix-accordion-header.active-arrow:after {
-  background-image: none;
-  content: "+";
-  font-weight: 500;
-  color: #777;
-  font-size: 24px;
-  position: absolute;
-  left: 20px;
-}
-
-.bix-text-left {
-  -webkit-box-pack: left;
-      -ms-flex-pack: left;
-          justify-content: left;
-}
-
-.dark-mode {
-  display: none;
 }
 
 .white-mode {
@@ -357,10 +217,7 @@ h4, h5, h6 {
 .bix-main-menu ul li:hover > a:after {
   color: #f41a4a;
 }
-.bix-main-menu ul li .mega-menu {
-  -webkit-box-shadow: #f7faff;
-          box-shadow: #f7faff;
-}
+
 .bix-main-menu ul li.dropdown ul.sub-menu {
   -webkit-box-shadow: 2px 2px 15px 0 rgba(0, 0, 0, 0.09);
           box-shadow: 2px 2px 15px 0 rgba(0, 0, 0, 0.09);
@@ -377,33 +234,13 @@ h4, h5, h6 {
 .bix-main-menu ul li.dropdown ul li a:hover i {
   color: #f41a4a;
 }
-.bix-main-menu ul li.dropdown li.position-static {
-  position: relative !important;
-}
-.bix-main-menu ul li.dropdown li.position-static:hover .sub-menu.sub-menu-child {
-  margin: -5px 0 0 0;
-  opacity: 1;
-  visibility: visible;
-}
-.bix-main-menu ul li.dropdown ul.sub-menu.sub-menu-child {
-  -webkit-transition: all 0.3s ease-in-out;
-  transition: all 0.3s ease-in-out;
-  margin: 30px 0 0 0;
-  right: 100% !important;
-  opacity: 0;
-  visibility: hidden;
-  top: 0;
-}
+
 .bix-main-menu ul li.dropdown:hover .sub-menu {
   margin-top: 0;
   opacity: 1;
   visibility: visible;
 }
-.bix-main-menu ul li.dropdown:hover .mega-menu {
-  margin-top: 0;
-  opacity: 1;
-  visibility: visible;
-}
+
 .bix-main-menu ul li.active > a {
   color: #f41a4a;
 }
@@ -535,7 +372,6 @@ h4, h5, h6 {
           transform: translateX(0) !important;
 }
 
-/* Layouts ( Import Layouts ) */
 /* Hero */
 .section-hero .first-name,
 .section-hero .last-name {
@@ -761,6 +597,7 @@ h4, h5, h6 {
     width: 100%;
   }
 }
+
 /* achievement */
 .section-achievement:before {
   content: "";
@@ -793,74 +630,10 @@ ul#bix_activity li.active a {
   color: #fff;
 }
 
-.bix-achievement .bix-border-r:before {
-  content: "";
-  height: 6px;
-  width: 16px;
-  border: 2px solid #fff;
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  margin: auto;
-  background-color: #111a24;
-  z-index: 0;
-}
-.bix-achievement .bix-border-r .achievement-year:after {
-  top: 55px;
-}
-.bix-achievement .bix-border-l:before {
-  content: "";
-  height: 6px;
-  width: 16px;
-  border: 2px solid #fff;
-  margin: auto;
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: #111a24;
-  z-index: 0;
-}
-.bix-achievement .bix-border-l .achievement-year:after {
-  bottom: 55px;
-}
-.bix-achievement .bix-achievement-inner .bix-achievement-box p {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-}
-.bix-achievement .bix-achievement-inner .bix-achievement-box.right:after {
-  content: "";
-  width: 30px;
-  height: 2px;
-  position: absolute;
-  top: 50%;
-  left: -30px;
-  background-color: #111a24;
-  z-index: -1;
-}
-.bix-achievement .bix-achievement-inner .bix-achievement-box.left:after {
-  content: "";
-  width: 30px;
-  height: 2px;
-  position: absolute;
-  top: 50%;
-  right: -30px;
-  background-color: #111a24;
-  z-index: -1;
-}
-
 /* Responsive */
 @media screen and (max-width: 1399px) {
   .section-achievement:after {
     right: 400px;
-  }
-  .bix-achievement .bix-border-r .achievement-year:after {
-    top: 68px;
-  }
-  .bix-achievement .bix-border-l .achievement-year:after {
-    bottom: 68px;
   }
 }
 @media screen and (max-width: 1199px) {
@@ -869,45 +642,19 @@ ul#bix_activity li.active a {
     width: 100px;
     right: 300px;
   }
-  .bix-achievement .bix-border-r .achievement-year:after {
-    top: 78px;
-  }
-  .bix-achievement .bix-border-l .achievement-year:after {
-    bottom: 68px;
-  }
 }
 @media screen and (max-width: 991px) {
   .section-achievement:before {
     height: 90px;
     width: 80px;
   }
-  .bix-achievement .bix-border-r .achievement-year:after {
-    top: 118px;
-  }
-  .bix-achievement .bix-border-l .achievement-year:after {
-    bottom: 108px;
-  }
 }
 @media screen and (max-width: 767px) {
   .section-achievement:after {
     right: 10px;
   }
-  .bix-achievement .bix-border-l:before {
-    display: none;
-  }
-  .bix-achievement .bix-border-l .achievement-year:after {
-    bottom: 70px;
-  }
-  .bix-achievement .bix-achievement-inner .bix-achievement-box.right:after, .bix-achievement .bix-achievement-inner .bix-achievement-box.left:after {
-    display: none;
-  }
-  .bix-achievement .bix-border-r:before {
-    display: none;
-  }
-  .bix-achievement .bix-border-r .achievement-year:after {
-    top: 87px;
-  }
 }
+
 /* services */
 .section-services:before {
   content: "";
@@ -964,6 +711,7 @@ ul#bix_activity li.active a {
     right: 20px;
   }
 }
+
 /* Testimonials */
 .section-testimonials:after {
   content: "";
@@ -1001,6 +749,7 @@ ul#bix_activity li.active a {
     width: 80px;
   }
 }
+
 /* blog */
 .bix-blog-box .blog-contact h4 {
   display: -webkit-box;
@@ -1065,20 +814,6 @@ ul#contact_tabs li.active a {
           transform: translate(-50%, -50%);
 }
 
-.bix-overflow-hidden {
-  overflow: hidden;
-}
-
-.bix-fadeInDown {
-  -webkit-animation: fadeInDown 0.3s ease-in-out forwards;
-          animation: fadeInDown 0.3s ease-in-out forwards;
-}
-
-.bix-fadeOutUp {
-  -webkit-animation: fadeOutUp 0.2s ease-in-out forwards;
-          animation: fadeOutUp 0.2s ease-in-out forwards;
-}
-
 .bix-modal .modal-content .modal-body .form-group input::-webkit-input-placeholder, .bix-modal .modal-content .modal-body .form-group select::-webkit-input-placeholder, .bix-modal .modal-content .modal-body .form-group textarea::-webkit-input-placeholder {
   font-size: 14px;
   font-weight: 400;
@@ -1119,7 +854,6 @@ ul#contact_tabs li.active a {
   height: auto;
 }
 
-/* Pages ( Import Pages ) */
 /* about */
 .section-about:before {
   content: "";
@@ -1262,23 +996,6 @@ ul#contact_tabs li.active a {
   font-size: 14px;
 }
 
-.bix-block-skill {
-  display: block;
-}
-
-.bix-aboutpage-img:after {
-  content: "";
-  width: 100%;
-  height: 100%;
-  background-color: #f7f5fb;
-  border: 1px solid #e9e6ef;
-  position: absolute;
-  z-index: -1;
-  left: 0;
-  bottom: 0;
-  border-radius: 40%;
-}
-
 /* Responsive */
 @media screen and (max-width: 1199px) {
   .section-about:before {
@@ -1292,34 +1009,10 @@ ul#contact_tabs li.active a {
     left: 0;
   }
 }
-@media screen and (max-width: 575px) {
-  .bix-about-img .bix-about-detail {
-    height: 100px;
-    width: 100px;
-    bottom: 20px;
-    left: 20px;
-  }
-  .bix-about-img .bix-about-detail .inner-contact {
-    height: 100px;
-    width: 100px;
-  }
-  .bix-about-img .bix-about-detail .bix-rounded {
-    height: 90px;
-    width: 90px;
-  }
-  .bix-about-img .bix-about-detail .bix-rounded span {
-    font-size: 8px;
-  }
-}
-@media screen and (max-width: 310px) {
-  .bix-about-detail {
-    display: none;
-  }
-}
 .slick-slider,.owl-carousel{direction:ltr!important;}
 
 body,h1,h2,h3,h4,h5,a,p{font-family: iranyekan!important;}
-.fa-chevron-right,.fa-chevron-left,.fa-arrow-left,.button-next,.button-prev,.slick-arrow,.fa-circle-arrow-right,.fa-arrow-right-long{    transform: scale(-1);}
+
 @font-face {
   font-family: 'iranyekan';
   font-weight: 200;
@@ -1344,5 +1037,5 @@ body,h1,h2,h3,h4,h5,a,p{font-family: iranyekan!important;}
   src: url('fonts/IRANSansIRANSans-Bolder-normal.woff2') format('woff2'),
        url('fonts/IRANSansIRANSans-Bolder-normal.woff') format('woff');
 }
-.slick-track{  direction:rtl; }
+
 .owl-carousel .owl-item {direction:rtl!important;}

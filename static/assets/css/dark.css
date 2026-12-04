@@ -172,34 +172,6 @@ ul.nav-tabs li button {
   color: #9ba5b5 !important;
 }
 
-.bix-achievement-inner.bix-border-r, .bix-achievement-inner.bix-border-l {
-  border-color: #3f4458 !important;
-}
-
-.bix-achievement .bix-achievement-inner .bix-achievement-box {
-  background-color: #14151a;
-  border-color: #3f4458;
-}
-.bix-achievement .bix-achievement-inner .bix-achievement-box h4 {
-  color: #ced2d9;
-}
-.bix-achievement .bix-achievement-inner .bix-achievement-box h4 span {
-  color: #9ba5b5;
-}
-.bix-achievement .bix-achievement-inner .bix-achievement-box .achievement-year span {
-  background-color: #14151a;
-  border-color: #6c7083;
-  color: #9ba5b5;
-}
-.bix-achievement .bix-achievement-inner .bix-achievement-box .achievement-year:after {
-  color: #3f4458;
-}
-.bix-achievement .bix-achievement-inner .bix-achievement-box p {
-  color: #9ba5b5;
-}
-.bix-achievement .bix-achievement-inner .bix-achievement-box.right:after, .bix-achievement .bix-achievement-inner .bix-achievement-box.left:after {
-  background-color: #404457;
-}
 .bix-achievement .border-r {
   border-color: #3f4458;
 }
@@ -331,51 +303,9 @@ a.back-to-top {
   display: none;
 }
 
-.dark-mode {
-  display: inline;
-}
-
-.bix-aboutpage-img:after {
-  background-color: #14151a;
-  border-color: #3f4458;
-}
-
 ul.nav-tabs li button.active {
   border: 1px solid #404457 !important;
   background-color: #14151a !important;
-}
-
-.bix-accordion-item h4 {
-  background-color: #14151a;
-  color: #ced2d9;
-  border-color: #3f4458;
-}
-.bix-accordion-item .bix-accordion-body {
-  border-color: #3f4458;
-  color: #9ba5b5;
-}
-
-.bix-services-box {
-  border-color: #3f4458;
-  background: #14151a;
-}
-.bix-services-box .services-header {
-  border-color: #3f4458;
-}
-.bix-services-box .services-header span {
-  color: #9ba5b5;
-}
-.bix-services-box .services-header h4 {
-  color: #ced2d9;
-}
-.bix-services-box .services-inner-contact ul li {
-  color: #9ba5b5;
-}
-.bix-services-box:hover {
-  border-color: #9ba5b5;
-}
-.bix-services-box:hover .services-header {
-  border-color: #9ba5b5;
 }
 
 .services-contact p {
@@ -386,223 +316,8 @@ ul#bix_activity li.active a {
   background-color: #404457 !important;
 }
 
-.bix-faq .accordion-item .accordion-body {
-  border-color: #3f4458;
-  color: #9ba5b5;
-}
-.bix-faq .accordion-item .accordion-header {
-  border-color: #3f4458;
-}
-.bix-faq .accordion-item .accordion-header .accordion-button {
-  background-color: #14151a;
-  color: #ced2d9;
-}
-
-.bix-resume-sidebar {
-  background-color: #14151a;
-  border-color: #3f4458;
-}
-.bix-resume-sidebar .inner-contact:not(:last-child) {
-  border-color: #3f4458;
-}
-.bix-resume-sidebar .resume-title h4 {
-  color: #ced2d9;
-}
-.bix-resume-sidebar .resume-contact-info ul li a {
-  color: #9ba5b5;
-}
-.bix-resume-sidebar .resume-contact-info ul li i {
-  color: #9ba5b5;
-}
-.bix-resume-sidebar .resume-education-info span {
-  color: #9ba5b5;
-}
-.bix-resume-sidebar .resume-education-info h4 {
-  color: #ced2d9;
-}
-
-.bix-resume-contact .sub-heading {
-  background-color: #14151a;
-  border-color: #3f4458;
-}
-.bix-resume-contact .sub-heading .inner-heading h4 {
-  color: #ced2d9;
-}
-.bix-resume-contact .sub-heading .inner-heading span {
-  color: #9ba5b5;
-}
-.bix-resume-contact .inner-resume-contact .inner-title h5 {
-  color: #ced2d9;
-}
-.bix-resume-contact .inner-resume-contact .inner-experience {
-  background-color: #1d1e24;
-  border-color: #3f4458;
-}
-.bix-resume-contact .inner-resume-contact .inner-experience h5 {
-  color: #ced2d9;
-}
-.bix-resume-contact .inner-resume-contact .inner-experience .experience-value span {
-  color: #9ba5b5;
-}
-.bix-resume-contact .inner-resume-contact .inner-project {
-  background-color: #1d1e24;
-  border-color: #3f4458;
-}
-.bix-resume-contact .inner-resume-contact .inner-project h5 {
-  color: #ced2d9;
-}
-.bix-resume-contact .inner-resume-contact .inner-project a {
-  color: #9ba5b5;
-}
-.bix-resume-contact .inner-resume-contact .resume-about,
-.bix-resume-contact .inner-resume-contact .resume-experience,
-.bix-resume-contact .inner-resume-contact .resume-project {
-  background-color: #14151a;
-  border-color: #3f4458;
-}
-
-.bix-single-projects-sidebar {
-  background-color: #14151a;
-  border-color: #3f4458;
-}
-.bix-single-projects-sidebar .sub-title h4 {
-  color: #ced2d9;
-}
-.bix-single-projects-sidebar .bix-category,
-.bix-single-projects-sidebar .bix-recent-post {
-  border-color: #3f4458;
-}
-.bix-single-projects-sidebar .bix-recent-card {
-  border-color: #3f4458;
-}
-.bix-single-projects-sidebar .bix-recent-card .recent-contact span {
-  color: #9ba5b5;
-}
-.bix-single-projects-sidebar .bix-recent-card .recent-contact h4 a {
-  color: #ced2d9;
-}
-
 ul.nav-tabs {
   background-color: #1d1e24;
-}
-
-.bix-single-projects-contact .inner-projects-contact .sub-title h4 {
-  color: #ced2d9;
-}
-.bix-single-projects-contact .inner-projects-contact .inner-contact h4 {
-  color: #ced2d9;
-}
-.bix-single-projects-contact .bix-product-details .bix-product-details-card {
-  background-color: #14151a;
-  border-color: #3f4458;
-}
-.bix-single-projects-contact .bix-product-details .bix-product-details-card h4 {
-  color: #ced2d9;
-}
-.bix-single-projects-contact .bix-product-details .bix-product-details-card p {
-  color: #9ba5b5;
-}
-.bix-single-projects-contact .bix-product-details .bix-product-details-card:hover {
-  border-color: #9ba5b5;
-}
-.bix-single-projects-contact .bix-products-tabs .tab-content {
-  border-color: #3f4458;
-}
-.bix-single-projects-contact .bix-products-tabs .tab-content .products-tabs-details .inner-contact h4 {
-  color: #ced2d9;
-}
-
-.bix-client .inner-details {
-  border-color: #3f4458;
-}
-.bix-client .inner-details .client-details h5 {
-  color: #ced2d9;
-}
-
-.bix-reviews-details h4 {
-  color: #ced2d9;
-}
-.bix-reviews-details .bix-input input,
-.bix-reviews-details .bix-input textarea {
-  background-color: #1d1e24;
-  border-color: #3f4458;
-  color: #9ba5b5;
-}
-.bix-reviews-details .bix-input input::-webkit-input-placeholder, .bix-reviews-details .bix-input textarea::-webkit-input-placeholder {
-  color: #9ba5b5;
-}
-.bix-reviews-details .bix-input input::-moz-placeholder, .bix-reviews-details .bix-input textarea::-moz-placeholder {
-  color: #9ba5b5;
-}
-.bix-reviews-details .bix-input input:-ms-input-placeholder, .bix-reviews-details .bix-input textarea:-ms-input-placeholder {
-  color: #9ba5b5;
-}
-.bix-reviews-details .bix-input input::-ms-input-placeholder, .bix-reviews-details .bix-input textarea::-ms-input-placeholder {
-  color: #9ba5b5;
-}
-.bix-reviews-details .bix-input input::placeholder,
-.bix-reviews-details .bix-input textarea::placeholder {
-  color: #9ba5b5;
-}
-
-.bix-blog-sidebar {
-  background-color: #14151a;
-  border-color: #3f4458;
-}
-.bix-blog-sidebar .inner-details {
-  border-color: #3f4458;
-}
-.bix-blog-sidebar .inner-details .inner-blog-contact span {
-  color: #9ba5b5;
-}
-.bix-blog-sidebar .inner-details .inner-blog-contact h4 {
-  color: #ced2d9;
-}
-.bix-blog-sidebar .sub-title h4 {
-  color: #ced2d9;
-}
-.bix-blog-sidebar .bix-categories {
-  border-color: #3f4458;
-}
-.bix-blog-sidebar .bix-categories .inner-categories ul li a {
-  color: #9ba5b5;
-}
-.bix-blog-sidebar .bix-recent-post {
-  border-color: #3f4458;
-}
-.bix-blog-sidebar .bix-recent-post .bix-recent-card {
-  border-color: #3f4458;
-}
-.bix-blog-sidebar .bix-recent-post .bix-recent-card .recent-contact span {
-  color: #9ba5b5;
-}
-.bix-blog-sidebar .bix-recent-post .bix-recent-card .recent-contact h4 a {
-  color: #ced2d9;
-}
-.bix-blog-sidebar .bix-blog-sub-details .blog-rows-card {
-  border-color: #3f4458;
-}
-.bix-blog-sidebar .bix-blog-sub-details .blog-rows-card .inner-contact p {
-  color: #9ba5b5;
-}
-.bix-blog-sidebar .bix-blog-sub-details .blog-rows-card .inner-contact h5 a {
-  color: #ced2d9;
-}
-
-.bix-blog-contact .inner-main-contact {
-  border-color: #3f4458;
-}
-.bix-blog-contact .inner-main-contact .main-blog-contact {
-  border-color: #3f4458;
-}
-.bix-blog-contact .inner-main-contact .main-blog-contact .main-title h4 {
-  color: #ced2d9;
-}
-.bix-blog-contact .inner-replies-contact {
-  border-color: #3f4458;
-}
-.bix-blog-contact .inner-replies-contact .main-title h4 {
-  color: #ced2d9;
 }
 
 .bix-tools-sidebar {
@@ -649,7 +364,6 @@ ul.nav-tabs {
 .bix-modal .modal-content .modal-body .form-group textarea::placeholder {
   color: #9ba5b5;
 }
-/*# sourceMappingURL=dark.css.map */
 
 /* Tailwind utility colors */
 [class~="text-[#111a24]"],
