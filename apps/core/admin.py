@@ -10,7 +10,6 @@ from .models import (
 
 
 def image_preview(obj, field_name, width=60, height=60, border_radius=0):
-    # پیش‌نمایش کوچک فیلد تصویری در لیست و فرم ادمین
     field = getattr(obj, field_name, None)
 
     if field:
@@ -18,7 +17,7 @@ def image_preview(obj, field_name, width=60, height=60, border_radius=0):
             '<img src="{}" style="width:{}px; height:{}px; border-radius:{}px; object-fit:cover;">',
             field.url, width, height, border_radius
         )
-    return format_html('<span style="color:red;"> - </span>')
+    return format_html('<span style="color:red;">{}</span>', ' - ')
 
 
 @admin.register(HeroSection)
@@ -35,15 +34,13 @@ class HeroSectionAdmin(admin.ModelAdmin):
         })
     )
 
+    @admin.display(description='آواتار')
     def avatar_preview(self, obj):
         return image_preview(obj, 'avatar', 50, 50, 5)
 
-    avatar_preview.short_description = 'آواتار'
-
+    @admin.display(description='پیش نمایش آواتار')
     def avatar_preview_field(self, obj):
         return image_preview(obj, 'avatar', 150, 200, 10)
-
-    avatar_preview_field.short_description = 'پیش نمایش آواتار'
 
     def has_add_permission(self, request):
         if HeroSection.objects.exists():
@@ -91,20 +88,17 @@ class AboutAdmin(admin.ModelAdmin):
 
     readonly_fields = ['signature_preview_field', 'main_image_preview']
 
+    @admin.display(description='امضای دیجیتال')
     def signature_preview(self, obj):
         return image_preview(obj, 'signature', 50, 50, 5)
 
-    signature_preview.short_description = 'امضای دیجیتال'
-
+    @admin.display(description='پیش نمایش امضای دیجیتال')
     def signature_preview_field(self, obj):
         return image_preview(obj, 'signature', 80, 30, 5)
 
-    signature_preview_field.short_description = 'پیش نمایش امضای دیجیتال'
-
+    @admin.display(description='پیش نمایش عکس اصلی')
     def main_image_preview(self, obj):
         return image_preview(obj, 'main_image', 50, 50, 5)
-
-    main_image_preview.short_description = 'پیش نمایش عکس اصلی'
 
     def has_add_permission(self, request):
         if About.objects.exists():
@@ -115,17 +109,15 @@ class AboutAdmin(admin.ModelAdmin):
 @admin.register(SocialLink)
 class SocialLinkAdmin(admin.ModelAdmin):
     list_display = ['name', 'about', 'url', 'order', 'icon_preview']
-    # list_editable نباید ستون اول list_display باشد
     list_editable = ['order']
     list_filter = ['about']
     search_fields = ['name', 'url']
     list_select_related = ['about']
     list_per_page = 20
 
+    @admin.display(description='آیکون')
     def icon_preview(self, obj):
         return image_preview(obj, 'icon', 30, 30)
-
-    icon_preview.short_description = 'آیکون'
 
 
 @admin.register(Skill)
@@ -138,14 +130,13 @@ class SkillAdmin(admin.ModelAdmin):
     list_select_related = ['about']
     list_per_page = 20
 
+    @admin.display(description='رنگ')
     def bg_color_preview(self, obj):
         return format_html(
             '<span style="display:inline-block; width:20px; height:20px; '
             'background:{}; border-radius:4px; border:1px solid #ccc;"></span>',
             obj.bg_color
         )
-
-    bg_color_preview.short_description = 'رنگ'
 
 
 @admin.register(SkillIcon)
@@ -156,10 +147,9 @@ class SkillIconAdmin(admin.ModelAdmin):
     list_select_related = ['skill']
     list_per_page = 20
 
+    @admin.display(description='آیکون')
     def icon_preview(self, obj):
         return image_preview(obj, 'icon_image', 30, 30)
-
-    icon_preview.short_description = 'آیکون'
 
 
 @admin.register(WorkExperience)
@@ -190,6 +180,7 @@ class ServicesSectionAdmin(admin.ModelAdmin):
     list_per_page = 20
     save_on_top = True
 
+    @admin.display(description='پیش‌نمایش رنگ')
     def color_preview(self, obj):
         return format_html(
             '<span style="display:inline-block; width:25px; height:25px; '
@@ -197,14 +188,11 @@ class ServicesSectionAdmin(admin.ModelAdmin):
             obj.bg_color
         )
 
-    color_preview.short_description = 'پیش‌نمایش رنگ'
-
+    @admin.display(description='توضیحات')
     def short_description(self, obj):
         if obj.description:
             return obj.description[:50] + '...' if len(obj.description) > 50 else obj.description
         return '—'
-
-    short_description.short_description = 'توضیحات'
 
 
 @admin.register(PortfolioCategory)
@@ -236,29 +224,25 @@ class PortfolioItemAdmin(admin.ModelAdmin):
     def get_queryset(self, request):
         return super().get_queryset(request).prefetch_related('categories')
 
+    @admin.display(description='بندانگشتی')
     def thumbnail_preview(self, obj):
         return image_preview(obj, 'thumbnail_picture', 60, 60)
 
-    thumbnail_preview.short_description = 'بندانگشتی'
-
+    @admin.display(description='دسته‌بندی‌ها')
     def display_categories(self, obj):
         return " | ".join(cat.name for cat in obj.categories.all())
 
-    display_categories.short_description = 'دسته‌بندی‌ها'
-
+    @admin.display(description='پیش‌نمایش تصویر بندانگشتی')
     def thumbnail_preview_field(self, obj):
         if obj.thumbnail_picture:
             return format_html('<img src="{}" style="max-width:100px; border-radius:5px;" />', obj.thumbnail_picture.url)
         return '—'
 
-    thumbnail_preview_field.short_description = 'پیش‌نمایش تصویر بندانگشتی'
-
+    @admin.display(description='پیش‌نمایش تصویر اصلی')
     def main_preview_field(self, obj):
         if obj.main_picture:
             return format_html('<img src="{}" style="max-width:200px; border-radius:10px;" />', obj.main_picture.url)
         return '—'
-
-    main_preview_field.short_description = 'پیش‌نمایش تصویر اصلی'
 
 
 @admin.register(FreelanceRequest)
@@ -308,17 +292,15 @@ class HireAdmin(admin.ModelAdmin):
     )
     readonly_fields = ['background_preview_field']
 
+    @admin.display(description='پس‌زمینه')
     def background_preview(self, obj):
         return image_preview(obj, 'background_image', 60, 40)
 
-    background_preview.short_description = 'پس‌زمینه'
-
+    @admin.display(description='پیش‌نمایش تصویر')
     def background_preview_field(self, obj):
         if obj.background_image:
             return format_html('<img src="{}" style="max-width:300px; border-radius:10px;" />', obj.background_image.url)
         return '—'
-
-    background_preview_field.short_description = 'پیش‌نمایش تصویر'
 
     def has_add_permission(self, request):
         if Hire.objects.exists():
@@ -335,10 +317,9 @@ class TestimonialsAdmin(admin.ModelAdmin):
     list_per_page = 20
     save_on_top = True
 
+    @admin.display(description='عکس')
     def photo_preview(self, obj):
         return image_preview(obj, 'customer_photo', 40, 40)
-
-    photo_preview.short_description = 'عکس'
 
     def save_model(self, request, obj, form, change):
         # عنوان بخش برای همه‌ی نظرات یکی است
@@ -357,10 +338,9 @@ class BlogAdmin(admin.ModelAdmin):
     list_per_page = 15
     save_on_top = True
 
+    @admin.display(description='عکس')
     def photo_preview(self, obj):
         return image_preview(obj, 'post_photo', 50, 50)
-
-    photo_preview.short_description = 'عکس'
 
     def save_model(self, request, obj, form, change):
         # عنوان بخش برای همه‌ی پست‌ها یکی است
@@ -377,10 +357,9 @@ class FooterSocialLinkAdmin(admin.ModelAdmin):
     ordering = ['order']
     list_per_page = 20
 
+    @admin.display(description='آیکون')
     def icon_preview(self, obj):
         return image_preview(obj, 'social_icon', 30, 30)
-
-    icon_preview.short_description = 'آیکون'
 
 
 @admin.register(Footer)

@@ -15,6 +15,14 @@
         <img src="{% static 'assets/img/logo/logo.png' %}" alt="logo">
     </div>
 
+    {% if messages %}
+        <div id="site-messages" class="fixed top-[20px] left-[50%] translate-x-[-50%] z-[60] flex flex-col gap-[10px] w-[calc(100%-30px)] max-w-[420px]">
+            {% for message in messages %}
+                <div class="py-[12px] px-[20px] rounded-[12px] text-center text-[14px] font-medium text-[#fff] shadow-lg {% if message.tags == 'error' %}bg-[#f41a4a]{% else %}bg-[#2e9e6b]{% endif %}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
     <header class="bix-static transition-all duration-[0.3s] ease-in-out py-[30px] fixed top-[0] right-[0] left-[0] z-[20]">
         {% block header %}{% endblock %}
     </header>

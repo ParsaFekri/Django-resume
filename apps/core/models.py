@@ -9,12 +9,12 @@ class HeroSection(models.Model):
     resume_file = models.FileField(upload_to='hero/resume/', verbose_name='رزومه', blank=True, null=True)
     avatar = models.ImageField(upload_to='hero/', verbose_name='تصویر آواتار')
 
-    def __str__(self):
-        return self.name
-
     class Meta:
         verbose_name = 'اطلاعات شخصی'
         verbose_name_plural = 'اطلاعات شخصی'
+
+    def __str__(self):
+        return self.name
 
 
 class About(models.Model):
@@ -25,12 +25,12 @@ class About(models.Model):
     signature = models.ImageField(upload_to='about/', verbose_name='امضای دیجیتال')
     main_image = models.ImageField(upload_to='about/', verbose_name='عکس اصلی درباره من')
 
-    def __str__(self):
-        return self.name
-
     class Meta:
         verbose_name = 'درباره من'
         verbose_name_plural = 'درباره من'
+
+    def __str__(self):
+        return self.name
 
 
 class SocialLink(models.Model):
@@ -45,13 +45,13 @@ class SocialLink(models.Model):
     url = models.URLField(verbose_name='لینک شبکه اجتماعی')
     order = models.PositiveIntegerField(default=0, verbose_name='ترتیب نمایش')
 
-    def __str__(self):
-        return self.name
-
     class Meta:
         verbose_name = 'شبکه اجتماعی'
         verbose_name_plural = 'شبکه های اجتماعی'
         ordering = ['order']
+
+    def __str__(self):
+        return self.name
 
 
 class Skill(models.Model):
@@ -66,12 +66,12 @@ class Skill(models.Model):
     percentage = models.PositiveIntegerField(verbose_name='درصد تسلط')
     bg_color = models.CharField(max_length=30, verbose_name='رنگ پس زمینه')
 
-    def __str__(self):
-        return self.title
-
     class Meta:
         verbose_name = 'مهارت'
         verbose_name_plural = 'مهارت ها'
+
+    def __str__(self):
+        return self.title
 
 
 class SkillIcon(models.Model):
@@ -84,12 +84,12 @@ class SkillIcon(models.Model):
     icon_image = models.ImageField(upload_to='about/skill_icons/', verbose_name='تصویر آیکون')
     url = models.URLField(blank=True, null=True, verbose_name='لینک(اختیاری)')
 
-    def __str__(self):
-        return f'آیکون  {self.skill.title}'
-
     class Meta:
         verbose_name = 'آیکون مهارت'
         verbose_name_plural = 'آیکون مهارت ها'
+
+    def __str__(self):
+        return f'آیکون {self.skill.title}'
 
 
 class WorkExperience(models.Model):
@@ -100,13 +100,13 @@ class WorkExperience(models.Model):
     end_year = models.CharField(max_length=10, blank=True, null=True, verbose_name='سال پایان همکاری/الان')
     description = models.TextField(verbose_name='توضیحات')
 
-    def __str__(self):
-        return f'{self.position} در {self.company}'
-
     class Meta:
         verbose_name = 'سابقه کاری'
-        verbose_name_plural = "سوابق کاری"
+        verbose_name_plural = 'سوابق کاری'
         ordering = ['start_year']
+
+    def __str__(self):
+        return f'{self.position} در {self.company}'
 
 
 class EducationExperience(models.Model):
@@ -116,13 +116,13 @@ class EducationExperience(models.Model):
     end_year = models.IntegerField(verbose_name='سال پایان تحصیل')
     description = models.TextField(verbose_name='توضیحات')
 
-    def __str__(self):
-        return f'{self.degree} در {self.university}'
-
     class Meta:
         verbose_name = 'سابقه تحصیلی'
-        verbose_name_plural = "سوابق تحصیلی"
+        verbose_name_plural = 'سوابق تحصیلی'
         ordering = ['start_year']
+
+    def __str__(self):
+        return f'{self.degree} در {self.university}'
 
 
 class ServicesSection(models.Model):
@@ -132,30 +132,30 @@ class ServicesSection(models.Model):
     svg_code = models.TextField(verbose_name='SVG کد')
     bg_color = models.CharField(max_length=20, default='#84a59d', blank=True, null=True, verbose_name='رنگ پس زمینه')
 
+    class Meta:
+        verbose_name = 'توانایی'
+        verbose_name_plural = 'توانایی‌ها'
+
     def __str__(self):
         return self.title
 
-    class Meta:
-        verbose_name = 'توانایی'
-        verbose_name_plural = "توانایی‌ها"
-
 
 class PortfolioCategory(models.Model):
-    name = models.CharField(max_length=50, unique=True, verbose_name="نام دسته‌بندی")
+    name = models.CharField(max_length=50, unique=True, verbose_name='نام دسته‌بندی')
     # از slug برای فیلتر mixitup استفاده می‌شود
-    slug = models.SlugField(max_length=50, unique=True, blank=True, verbose_name="اسلاگ (برای فیلتر)")
+    slug = models.SlugField(max_length=50, unique=True, blank=True, verbose_name='اسلاگ (برای فیلتر)')
+
+    class Meta:
+        verbose_name = 'دسته‌بندی'
+        verbose_name_plural = 'دسته‌بندی‌ها'
+
+    def __str__(self):
+        return self.name
 
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.name)
         super().save(*args, **kwargs)
-
-    def __str__(self):
-        return self.name
-
-    class Meta:
-        verbose_name = "دسته‌بندی"
-        verbose_name_plural = "دسته‌بندی‌ها"
 
 
 class PortfolioItem(models.Model):
@@ -166,12 +166,12 @@ class PortfolioItem(models.Model):
     main_picture = models.ImageField(upload_to='portfolio/main/', verbose_name='تصویر اصلی')
     link = models.URLField(blank=True, null=True, verbose_name='لینک نمونه کار')
 
-    def __str__(self):
-        return self.title
-
     class Meta:
         verbose_name = 'نمونه کار'
         verbose_name_plural = 'نمونه کارها'
+
+    def __str__(self):
+        return self.title
 
 
 class FreelanceRequest(models.Model):
@@ -187,13 +187,13 @@ class FreelanceRequest(models.Model):
     proposal = models.TextField(verbose_name='متن پیشنهاد')
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='تاریخ ثبت')
 
+    class Meta:
+        verbose_name = 'درخواست فریلنسری'
+        verbose_name_plural = 'درخواست‌های فریلنسری'
+        ordering = ['-created_at']
+
     def __str__(self):
         return f"{self.name} - {self.email}"
-
-    class Meta:
-        verbose_name = "درخواست فریلنسری"
-        verbose_name_plural = "درخواست‌های فریلنسری"
-        ordering = ["-created_at"]
 
 
 class JobRequest(models.Model):
@@ -209,13 +209,13 @@ class JobRequest(models.Model):
     proposal = models.TextField(verbose_name='متن پیشنهاد')
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='تاریخ ثبت')
 
+    class Meta:
+        verbose_name = 'درخواست شغلی'
+        verbose_name_plural = 'درخواست‌های شغلی'
+        ordering = ['-created_at']
+
     def __str__(self):
         return f"{self.name} - {self.email}"
-
-    class Meta:
-        verbose_name = "درخواست شغلی"
-        verbose_name_plural = "درخواست‌های شغلی"
-        ordering = ["-created_at"]
 
 
 class Hire(models.Model):
@@ -224,12 +224,12 @@ class Hire(models.Model):
     description = models.TextField(verbose_name='توضیحات')
     background_image = models.ImageField(upload_to='hire/', verbose_name='تصویر پس زمینه')
 
+    class Meta:
+        verbose_name = 'همکاری'
+        verbose_name_plural = 'همکاری'
+
     def __str__(self):
         return self.title
-
-    class Meta:
-        verbose_name = "همکاری"
-        verbose_name_plural = "همکاری"
 
 
 class Testimonials(models.Model):
@@ -246,12 +246,12 @@ class Testimonials(models.Model):
     description = models.TextField(verbose_name='توضیحات')
     customer_photo = models.ImageField(upload_to='testimonials/', verbose_name='عکس مشتری', blank=True, null=True)
 
+    class Meta:
+        verbose_name = 'نظر مشتری'
+        verbose_name_plural = 'نظرات مشتریان'
+
     def __str__(self):
         return f"{self.customer_name} - {self.customer_area_activity}"
-
-    class Meta:
-        verbose_name = "نظر مشتری"
-        verbose_name_plural = "نظرات مشتریان"
 
 
 class Blog(models.Model):
@@ -269,13 +269,13 @@ class Blog(models.Model):
     post_photo = models.ImageField(upload_to='blog/', verbose_name='عکس پست')
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='تاریخ انتشار')
 
+    class Meta:
+        verbose_name = 'پست'
+        verbose_name_plural = 'پست‌ها'
+        ordering = ['-created_at']
+
     def __str__(self):
         return self.post_title
-
-    class Meta:
-        verbose_name = "پست"
-        verbose_name_plural = "پست‌ها"
-        ordering = ['-created_at']
 
 
 class FooterSocialLink(models.Model):
@@ -285,22 +285,22 @@ class FooterSocialLink(models.Model):
     social_icon = models.ImageField(upload_to='footer/social_link_icons/', blank=True, null=True, verbose_name='آیکون شبکه')
     order = models.PositiveIntegerField(default=0, verbose_name='ترتیب نمایش')
 
+    class Meta:
+        verbose_name = 'شبکه اجتماعی در فوتر'
+        verbose_name_plural = 'شبکه‌های اجتماعی در فوتر'
+        ordering = ['order']
+
+    def __str__(self):
+        return self.name
+
     def save(self, *args, **kwargs):
         # ترتیب خالی یا صفر یعنی آخر لیست
-        if self.order == 0 or self.order is None:
+        if not self.order:
             last_order = FooterSocialLink.objects.aggregate(
                 models.Max('order')
             )['order__max']
             self.order = (last_order or 0) + 1
         super().save(*args, **kwargs)
-
-    def __str__(self):
-        return self.name
-
-    class Meta:
-        verbose_name = 'شبکه اجتماعی در فوتر'
-        verbose_name_plural = 'شبکه‌های اجتماعی در فوتر'
-        ordering = ['order']
 
 
 class Footer(models.Model):
@@ -312,9 +312,9 @@ class Footer(models.Model):
     )
     social_links = models.ManyToManyField(FooterSocialLink, blank=True, verbose_name='شبکه‌های اجتماعی')
 
-    def __str__(self):
-        return self.site_name
-
     class Meta:
         verbose_name = 'تنظیمات فوتر'
         verbose_name_plural = 'تنظیمات فوتر'
+
+    def __str__(self):
+        return self.site_name

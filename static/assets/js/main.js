@@ -8,6 +8,11 @@
         $(".bix-loader").fadeOut("slow");
     });
 
+    /* Flash messages */
+    setTimeout(function () {
+        $("#site-messages").fadeOut("slow");
+    }, 5000);
+
     /* Aos animation on scroll */
     AOS.init({
         once: true,
@@ -313,4 +318,23 @@
         $(".bix-modal-overlay").fadeOut();
         $(".bix-modal").fadeOut();
     });
+
+    /* Hire popup tabs */
+    var popupTabs = $(".bix-tab-popup");
+    var popupPanes = { freelancer: $("#pane-freelancer"), job: $("#pane-job") };
+
+    function switchPopupTab(type) {
+        $.each(popupPanes, function (key, pane) {
+            pane.toggleClass("tab-active-popup", key === type).toggle(key === type);
+        });
+        popupTabs.each(function () {
+            $(this).toggleClass("active", $(this).data("tab") === type);
+        });
+    }
+
+    popupTabs.on("click", function (e) {
+        e.preventDefault();
+        switchPopupTab($(this).data("tab"));
+    });
+    switchPopupTab("freelancer");
 })(jQuery);

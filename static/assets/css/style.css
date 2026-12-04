@@ -1039,3 +1039,13 @@ body,h1,h2,h3,h4,h5,a,p{font-family: iranyekan!important;}
 }
 
 .owl-carousel .owl-item {direction:rtl!important;}
+
+.bix-tab-popup.active {
+  border: 2px solid #111a24 !important;
+  border-radius: 15px;
+  background-color: #f7f5fb;
+}
+
+.bix-tab-popup.active a {
+  color: #111a24 !important;
+}
