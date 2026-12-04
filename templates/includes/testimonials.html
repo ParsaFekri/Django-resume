@@ -42,7 +42,7 @@
                                 <div class="min-[768px]:w-[33.33%] w-full px-[12px]">
                                     <div class="testimonials-image relative max-[767px]:w-full max-[767px]:mb-[20px] max-[767px]:flex max-[767px]:justify-center">
                                         {% if testimonial.customer_photo %}
-                                            <img src="{{ testimonial.customer_photo.url }}" alt="عکس {{ testimonial.customer_name }}" class="w-full rounded-[20px] max-[767px]:max-w-[80px]">
+                                            <img src="{{ testimonial.customer_photo.url }}" alt="عکس {{ testimonial.customer_name }}" class="!w-[170px] !h-[170px] object-cover rounded-[20px] max-[767px]:!w-[80px] max-[767px]:!h-[80px]">
                                         {% endif %}
                                     </div>
                                 </div>
