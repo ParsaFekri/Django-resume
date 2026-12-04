@@ -275,6 +275,17 @@
         $('.bix-tools-sidebar-toggle').fadeIn();
     });
 
+    /* Remember theme choices */
+    function remember(key, value) {
+        try {
+            if (value) {
+                localStorage.setItem(key, value);
+            } else {
+                localStorage.removeItem(key);
+            }
+        } catch (e) {}
+    }
+
     /* color show */
     $(".bix-color li").on("click", function () {
         $(".bix-color li").removeClass("active-variant");
@@ -283,6 +294,7 @@
 
     $(".color-primary").on("click", function () {
         $("#add_class").remove();
+        remember("bix-color", null);
     });
 
     $.each([1, 2, 3, 4, 5, 6, 7, 8, 9], function (_, n) {
@@ -291,6 +303,7 @@
             $("head").append(
                 '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/color-' + n + '.css" id="add_class">'
             );
+            remember("bix-color", n);
         });
     });
 
@@ -301,13 +314,28 @@
     });
     $(".light").on("click", function () {
         $("#add_dark").remove();
+        remember("bix-mode", null);
     });
     $(".dark").on("click", function () {
         $("#add_dark").remove();
         $("head").append(
             '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/dark.css" id="add_dark">'
         );
+        remember("bix-mode", "dark");
     });
+
+    /* Mark the saved choices as active in the tools sidebar */
+    if ($("#add_dark").length) {
+        $(".active-dark-mode").removeClass("active-dark-mode");
+        $(".bix-tools-dark .dark").addClass("active-dark-mode");
+    }
+    if ($("#add_class").length) {
+        var savedColor = $("#add_class").attr("href").match(/color-(\d+)\.css/);
+        if (savedColor) {
+            $(".bix-color li").removeClass("active-variant");
+            $(".bix-color .color-" + savedColor[1]).addClass("active-variant");
+        }
+    }
 
     /* Hire popup */
     $(".modal-trigger").on("click", function () {
