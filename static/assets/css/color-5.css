@@ -1,5 +1,4 @@
 /* color-5 */
-/* veriabal */
 ::-moz-selection {
   color: #3f51b5;
 }
@@ -34,11 +33,6 @@
   color: #3f51b5;
 }
 
-.bix-button:hover {
-  background-color: #3f51b5;
-  border-color: #3f51b5;
-}
-
 .bix-banner h4 span {
   color: #3f51b5;
 }
@@ -55,13 +49,46 @@ a.back-to-top svg path {
   stroke: #3f51b5;
 }
 
-.bix-tools-sidebar .bix-tools-detail .bix-tools-block .bix-tools-rtl .bix-tools-item img:hover,
 .bix-tools-sidebar .bix-tools-detail .bix-tools-block .bix-tools-dark .bix-tools-item img:hover {
   border-color: #3f51b5;
 }
-.bix-tools-sidebar .bix-tools-detail .bix-tools-block .bix-tools-rtl .active-mode img,
-.bix-tools-sidebar .bix-tools-detail .bix-tools-block .bix-tools-rtl .active-dark-mode img,
 .bix-tools-sidebar .bix-tools-detail .bix-tools-block .bix-tools-dark .active-mode img,
 .bix-tools-sidebar .bix-tools-detail .bix-tools-block .bix-tools-dark .active-dark-mode img {
   border-color: #3f51b5;
+}
+
+.bix-main-menu ul li.active > a,
+.bix-main-menu ul li:hover > a:after,
+.bix-main-menu ul li.dropdown ul li.active a,
+.bix-main-menu ul li.dropdown ul li:hover > a i,
+.bix-main-menu ul li.dropdown ul li a:hover i {
+  color: #3f51b5;
+}
+.bix-main-menu > ul > li:hover > a:before,
+.bix-main-menu > ul > li.active > a:before {
+  background: #3f51b5;
+}
+.bix-tools-sidebar .bix-tools-detail::-webkit-scrollbar,
+.bix-tools-sidebar .bix-tools-detail::-webkit-scrollbar-thumb {
+  background-color: #3f51b5;
+}
+
+body [class~="text-[#f41a4a]"],
+body [class~="hover:text-[#f41a4a]"]:hover {
+  color: #3f51b5;
+}
+body [class~="bg-[#f41a4a]"],
+body [class~="hover:bg-[#f41a4a]"]:hover {
+  background-color: #3f51b5;
+}
+body [class~="border-[#f41a4a]"],
+body [class~="hover:border-[#f41a4a]"]:hover {
+  border-color: #3f51b5;
+}
+body [class~="stroke-[#f41a4a]"] {
+  stroke: #3f51b5;
+}
+
+.bix-color .color-primary {
+  background-color: #f41a4a;
 }

@@ -133,6 +133,9 @@ header .bix-navbar {
   border-color: #3f4458;
   color: #9ba5b5;
 }
+.bix-button[class~="bg-[#f41a4a]"] {
+  color: #fff;
+}
 
 .bix-banner h4 {
   color: #ced2d9;
