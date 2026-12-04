@@ -1,4 +1,3 @@
-{% load static %}
 <!-- Services -->
 <section class="section-services relative py-[50px] max-[991px]:py-[40px] max-[767px]:py-[35px]" id="services">
     <div class="flex flex-wrap justify-between relative items-center mx-auto min-[1400px]:max-w-[1320px] min-[1200px]:max-w-[1140px] min-[992px]:max-w-[960px] min-[768px]:max-w-[720px] min-[576px]:max-w-[540px]">
@@ -9,7 +8,7 @@
                         <div class="services-image mt-[-30px] flex justify-center relative">
                             <div class="inner-image mt-[-7px] p-[20px] relative bg-[#fff] rounded-[50%]">
                                 <span class="ring h-[60px] w-[60px] m-auto border-[1px] border-solid border-[#111a24] absolute top-[8px] left-[8px] rounded-[50%] inline-block z-[5]"></span>
-                                {# آیکون SVG خدمت که به‌صورت امن رندر می‌شود #}
+
                                 <div class="svg-icon w-[35px] h-[35px] relative z-[1] flex items-center justify-center bg-[#fff] rounded-[50%]">
                                     {% if service.svg_code %}
                                         {{ service.svg_code|safe }}
@@ -19,7 +18,7 @@
                         </div>
                         <div class="services-contact p-[30px]">
                             <h5 class="mb-[14px] font-montserrat text-[18px] text-[#111a24] font-semibold tracking-[0.03rem] leading-[1.2]"> {{ service.title }} </h5>
-                            {% comment %} <p class="font-montserrat text-[14px] leading-[20px] text-[#111a24] tracking-[0.03rem]"> {{ service.description }} </p> {% endcomment %}
+
                             <p class="font-montserrat text-[14px] leading-[20px] text-[#111a24] tracking-[0.03rem] break-words [overflow-wrap:anywhere]">
                                 {{ service.description }}
                             </p>

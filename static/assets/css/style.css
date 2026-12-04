@@ -1321,40 +1321,28 @@ ul#contact_tabs li.active a {
 body,h1,h2,h3,h4,h5,a,p{font-family: iranyekan!important;}
 .fa-chevron-right,.fa-chevron-left,.fa-arrow-left,.button-next,.button-prev,.slick-arrow,.fa-circle-arrow-right,.fa-arrow-right-long{    transform: scale(-1);}
 @font-face {
-	font-weight:200;
   font-family: 'iranyekan';
-  src: url('fonts/IRANSansIRANSans--normal.eot'); /* IE9 Compat Modes */
-  src: url('fonts/IRANSansIRANSans--normal.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
-       url('fonts/IRANSansIRANSans--normal.woff') format('woff'), /* Pretty Modern Browsers */
-       url('fonts/IRANSansIRANSans--normal.ttf')  format('truetype'), /* Safari, Android, iOS */
-       url('fonts/IRANSansIRANSans--normal.svg#iranyekan') format('svg'); /* Legacy iOS */
+  font-weight: 200;
+  src: url('fonts/IRANSansIRANSans--normal.woff2') format('woff2'),
+       url('fonts/IRANSansIRANSans--normal.woff') format('woff');
 }
 @font-face {
   font-family: 'iranyekan';
-  font-weight:300;
-  src: url('fonts/IRANSansIRANSans--normal (3).eot'); /* IE9 Compat Modes */
-  src: url('fonts/IRANSansIRANSans--normal (3).eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
-       url('fonts/IRANSansIRANSans--normal (3).woff') format('woff'), /* Pretty Modern Browsers */
-       url('fonts/IRANSansIRANSans--normal (3).ttf')  format('truetype'), /* Safari, Android, iOS */
-       url('fonts/IRANSansIRANSans--normal (3).svg#iranyekan') format('svg'); /* Legacy iOS */
+  font-weight: 300;
+  src: url('fonts/IRANSansIRANSans--normal (3).woff2') format('woff2'),
+       url('fonts/IRANSansIRANSans--normal (3).woff') format('woff');
 }
 @font-face {
   font-family: 'iranyekan';
-  src: url('fonts/iranyekanwebboldfanum.eot'); /* IE9 Compat Modes */
-  src: url('fonts/iranyekanwebboldfanum.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
-       url('fonts/iranyekanwebboldfanum.woff') format('woff'), /* Pretty Modern Browsers */
-       url('fonts/iranyekanwebboldfanum.ttf')  format('truetype'), /* Safari, Android, iOS */
-       url('fonts/iranyekanwebboldfanum.svg#iranyekan') format('svg'); /* Legacy iOS */
-   font-weight:700;
+  font-weight: 700;
+  src: url('fonts/iranyekanwebboldfanum.woff2') format('woff2'),
+       url('fonts/iranyekanwebboldfanum.woff') format('woff');
 }
 @font-face {
   font-family: 'iranyekan';
-  src: url('fonts/IRANSansIRANSans-Bolder-normal.eot'); /* IE9 Compat Modes */
-  src: url('fonts/IRANSansIRANSans-Bolder-normal.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
-       url('fonts/IRANSansIRANSans-Bolder-normal.woff') format('woff'), /* Pretty Modern Browsers */
-       url('fonts/IRANSansIRANSans-Bolder-normal.ttf')  format('truetype'), /* Safari, Android, iOS */
-       url('fonts/IRANSansIRANSans-Bolder-normal.svg#iranyekan') format('svg'); /* Legacy iOS */
-   font-weight:bold;
+  font-weight: bold;
+  src: url('fonts/IRANSansIRANSans-Bolder-normal.woff2') format('woff2'),
+       url('fonts/IRANSansIRANSans-Bolder-normal.woff') format('woff');
 }
 .slick-track{  direction:rtl; }
 .owl-carousel .owl-item {direction:rtl!important;}

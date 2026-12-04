@@ -21,7 +21,6 @@ header .bix-navbar {
   color: #9ba5b5;
 }
 
-/* Keep the site's own logo in dark mode (inverted), hide the template's "Biox" dark logo */
 .bix-logo {
   display: flex !important;
   filter: invert(1) brightness(1.2);
@@ -652,11 +651,7 @@ ul.nav-tabs {
 }
 /*# sourceMappingURL=dark.css.map */
 
-/* ------------------------------------------------------------------
-   Dark mode for elements styled with hard-coded Tailwind colors.
-   Matches exact class tokens ([class~=...]) so hover:/responsive
-   variants are not affected.
-------------------------------------------------------------------- */
+/* Tailwind utility colors */
 [class~="text-[#111a24]"],
 [class~="text-[#1b1c20]"],
 [class~="text-[#495461]"],
@@ -680,7 +675,6 @@ ul.nav-tabs {
   border-color: #3f4458 !important;
 }
 
-/* The white circle of the hire banner keeps its light look (dark text on white) */
 .bix-rounded-circle {
   background-color: #fff !important;
 }
@@ -688,7 +682,7 @@ ul.nav-tabs {
   color: #111a24 !important;
 }
 
-/* Hire modal: dark form fields */
+/* Hire modal */
 .bix-modal input,
 .bix-modal textarea,
 .bix-modal select {

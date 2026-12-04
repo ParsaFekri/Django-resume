@@ -1,46 +1,39 @@
-{# بارگذاری فایل‌های استاتیک برای دسترسی به تصاویر و منابع #}
-{% load static %}
-
-{# شروع فوتر سایت با پس‌زمینه بنفش روشن و فاصله عمودی #}
 <footer class="bg-[#f7f5fb] py-[10px]">
-    {# کانتینر اصلی با چیدمان فلکس و عرض واکنش‌گرا برای اندازه‌های مختلف صفحه #}
+
     <div class="flex flex-wrap justify-between items-center mx-auto min-[1400px]:max-w-[1320px] min-[1200px]:max-w-[1140px] min-[992px]:max-w-[960px] min-[768px]:max-w-[720px] min-[576px]:max-w-[540px]">
-        {# ردیف فلکس تمام‌عرض برای قرارگیری محتوا #}
+
         <div class="flex flex-wrap w-full">
-            {# ستون تمام‌عرض با پدینگ داخلی #}
+
             <div class="w-full px-[12px]">
-                {# بخش ارتباطی فوتر شامل متن کپی‌رایت و آیکون‌های شبکه‌های اجتماعی #}
+
                 <div class="bix-footer-contact flex justify-between items-center max-[480px]:flex-col max-[480px]:justify-center max-[480px]:text-center gap-[10px]">
-                    
-                    {# متن کپی‌رایت شامل سال جاری، نام سایت و متن حقوق #}
+
                     <p class="font-montserrat text-[15px] font-medium text-[#777] leading-[30px] tracking-[0.03rem] m-[0] max-[480px]:mb-[8px]">
                         &copy; <span id="copyright_year">{{ current_year }}</span>
-                        {# نام سایت به‌صورت لینک به صفحه اصلی، در صورت نبود مقدار، «parsanova» نمایش داده می‌شود #}
+
                         <a href="{% url 'core:index' %}" class="font-semibold text-[#111a24] hover:text-[#f41a4a] transition-colors duration-300">
                             {{ footer.site_name|default:"parsanova" }}
-                        </a>، 
-                        {# متن حقوق، در صورت نبود مقدار، متن پیش‌فرض نمایش داده می‌شود #}
+                        </a>،
+
                         {{ footer.copyright_text|default:"تمامی حقوق محفوظ است." }}
                     </p>
 
-                    {# بخش آیکون‌های شبکه‌های اجتماعی با چیدمان فلکس #}
                     <div class="logo-links flex justify-center items-center flex-wrap gap-[8px] sm:gap-[5px]">
-                        {# حلقه روی تمام شبکه‌های اجتماعی تعریف‌شده در فوتر #}
+
                         {% for social in footer.social_links.all %}
-                        {# لینک هر شبکه اجتماعی با افکت هاور #}
-                        <a href="{{ social.url }}" target="_blank" 
-                           class="h-[30px] w-[30px] flex items-center justify-center border-[1px] border-solid border-[#111a24] rounded-[20px] hover:bg-[#111a24] hover:border-[#111a24] transition-all duration-[0.3s] group">
-                            {# اگر آیکون شبکه اجتماعی وجود داشت، تصویر نمایش داده می‌شود #}
+
+                        <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer" class="h-[30px] w-[30px] flex items-center justify-center border-[1px] border-solid border-[#111a24] rounded-[20px] hover:bg-[#111a24] hover:border-[#111a24] transition-all duration-[0.3s] group">
+
                             {% if social.social_icon %}
                                 <img src="{{ social.social_icon.url }}" alt="{{ social.name }}" class="w-[18px] h-[18px] object-contain group-hover:brightness-0 group-hover:invert transition-all duration-300">
-                            {# در غیر این صورت، حرف اول نام شبکه به‌صورت متن نمایش داده می‌شود #}
+
                             {% else %}
                                 <span class="text-[14px] font-bold text-[#111a24] group-hover:text-[#fff] transition-colors duration-300">
                                     {{ social.name|slice:":1"|upper }}
                                 </span>
                             {% endif %}
                         </a>
-                        {# در صورت خالی بودن لیست شبکه‌ها، پیام مناسب نمایش داده می‌شود #}
+
                         {% empty %}
                         <span class="text-[12px] text-gray-400">هیچ شبکه‌ای تعریف نشده</span>
                         {% endfor %}

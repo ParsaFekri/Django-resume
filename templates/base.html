@@ -1,20 +1,15 @@
 {% load static %}
 
 <!DOCTYPE html>
-<html dir="rtl" lang="en">
+<html dir="rtl" lang="fa">
 
 <head>
-    
-    <title> {% block title %} سایت شخصی پارسا فکری {% endblock %} </title>
-    
-    {% block head %}
-        {% comment %} لینک ها منبع خارجی و متاتگ ها {% endcomment %}
-    {% endblock %}
+    <title>{% block title %}سایت شخصی پارسا فکری{% endblock %}</title>
+
+    {% block head %}{% endblock %}
 </head>
 
 <body>
-
-    <!-- Loader  لدر اصلی اولیه سایت هنگام بارگزاری-->
     <div class="bix-loader">
         <span class="loader"></span>
         <img src="{% static 'assets/img/logo/logo.png' %}" alt="logo">
@@ -22,30 +17,20 @@
 
     <!-- Header -->
     <header class="bix-static transition-all duration-[0.3s] ease-in-out py-[30px] fixed top-[0] right-[0] left-[0] z-[20]">
-        {% block header %}
-            {% comment %} هدر ثابت سایت {% endcomment %}
-        {% endblock %}
+        {% block header %}{% endblock %}
     </header>
 
     <div>
-        {% block mobile_menu %}
-            {% comment %} منوی همبرگری کشویی مخصوص موبایل {% endcomment %}
-        {% endblock %}
+        {% block mobile_menu %}{% endblock %}
     </div>
-    
+
     <main>
-        {% block content %}
-            {% comment %} محتوای اصلی سایت در این بلوک {% endcomment %}
-        {% endblock %}
+        {% block content %}{% endblock %}
     </main>
 
-
     <!-- Footer -->
-    {% block footer %}
-            {% comment %} فوتر سایت {% endcomment %}
-    {% endblock %}
+    {% block footer %}{% endblock %}
 
-    <!-- دکمه بازگشن به بالای صفحه همراه با نمایش پیشرفته اسکرول -->
     <a href="#Top" class="back-to-top result-placeholder hidden w-[38px] h-[38px] fixed right-[15px] bottom-[15px] z-[10] rounded-[20px] cursor-pointer bg-[#fff] text-[#f41a4a] border-[1px] border-solid border-[#f41a4a] text-center text-[22px] leading-[1.6]">
         <i class="ri-arrow-up-line text-[20px]"></i>
         <div class="back-to-top-wrap active-progress">
@@ -56,11 +41,8 @@
     </a>
 
     <div>
-        {% block modal_hire %}
-            {% comment %} مدال فایل استخدام {% endcomment %}
-        {% endblock %}
+        {% block modal_hire %}{% endblock %}
     </div>
-
 
     <!-- Feature tools -->
     <div class="bix-tools-sidebar-overlay w-full h-screen hidden fixed top-0 left-0 z-[41] bg-[#00000080] blur-[2px]"></div>
@@ -88,7 +70,7 @@
                     <li class="color-9 inline-block h-[35px] w-[35px] m-[6px] rounded-[5px] cursor-pointer align-middle relative bg-[#5caf90]"></li>
                 </ul>
             </div>
-            
+
             <div class="bix-tools-block">
                 <h3 class="font-montserrat my-[15px] text-[14px] font-medium text-[#111a24] tracking-[0.03rem] leading-[1.2]">حالت‌های تاریک</h3>
                 <div class="bix-tools-dark m-[0] p-[0] flex flex-wrap flex-row justify-between">
@@ -105,9 +87,7 @@
         </div>
     </div>
 
-    {% block scripts %}
-        {% comment %} html اسکریپت های صفحه {% endcomment %}
-    {% endblock %}
+    {% block scripts %}{% endblock %}
 
 </body>
 

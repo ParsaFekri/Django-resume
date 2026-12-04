@@ -2,7 +2,6 @@
 (function ($) {
     "use strict";
 
-    /* Base URL for static files (set in scripts.html, falls back to /static/) */
     var STATIC_URL = window.STATIC_URL || "/static/";
 
     /* Loader */
