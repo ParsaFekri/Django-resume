@@ -104,14 +104,16 @@
         // Get container scroll position
         var fromTop = $(this).scrollTop() + topMenuHeight;
 
-        // Get id of current scroll item
-        var cur = scrollItems.map(function () {
-            if ($(this).offset().top < fromTop)
-                return this;
+        // The section closest above the current position, whatever the menu order is
+        var id = "";
+        var closest = -Infinity;
+        scrollItems.each(function () {
+            var top = $(this).offset().top;
+            if (top < fromTop && top > closest) {
+                closest = top;
+                id = $(this).attr("id");
+            }
         });
-        // Get the id of the current element
-        cur = cur[cur.length - 1];
-        var id = cur && cur.length ? cur[0].id : "";
 
         if (lastId !== id) {
             lastId = id;
