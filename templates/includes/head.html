@@ -21,6 +21,8 @@
             var base = "{% get_static_prefix %}assets/css/";
             var color = localStorage.getItem("bix-color");
             var mode = localStorage.getItem("bix-mode");
+            if (!/^[1-9]$/.test(color)) { color = null; }
+            if (mode === "dark") { document.documentElement.classList.add("dark-mode"); }
             [[color && "color-" + color, "add_class"], [mode === "dark" && "dark", "add_dark"]].forEach(function (item) {
                 if (!item[0]) { return; }
                 var link = document.createElement("link");

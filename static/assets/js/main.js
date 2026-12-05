@@ -302,9 +302,14 @@
     $.each([1, 2, 3, 4, 5, 6, 7, 8, 9], function (_, n) {
         $(".color-" + n).on("click", function () {
             $("#add_class").remove();
-            $("head").append(
+            var colorLink = $(
                 '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/color-' + n + '.css" id="add_class">'
             );
+            if ($("#add_dark").length) {
+                colorLink.insertBefore("#add_dark");
+            } else {
+                $("head").append(colorLink);
+            }
             remember("bix-color", n);
         });
     });
@@ -314,15 +319,17 @@
         $(".active-dark-mode").removeClass("active-dark-mode");
         $(this).addClass("active-dark-mode");
     });
-    $(".light").on("click", function () {
+    $(".bix-tools-dark .light").on("click", function () {
         $("#add_dark").remove();
+        $("html").removeClass("dark-mode");
         remember("bix-mode", null);
     });
-    $(".dark").on("click", function () {
+    $(".bix-tools-dark .dark").on("click", function () {
         $("#add_dark").remove();
         $("head").append(
             '<link rel="stylesheet" href="' + STATIC_URL + 'assets/css/dark.css" id="add_dark">'
         );
+        $("html").addClass("dark-mode");
         remember("bix-mode", "dark");
     });
 

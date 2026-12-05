@@ -25,22 +25,6 @@
   color: #7b18d5;
 }
 
-.bix-hero-contact h4 {
-  color: #7b18d5;
-}
-
-.bix-hero-contact p span {
-  color: #7b18d5;
-}
-
-.bix-banner h4 span {
-  color: #7b18d5;
-}
-
-.bix-hire-banner .bix-hire-contact h2 span {
-  color: #7b18d5;
-}
-
 a.back-to-top {
   color: #7b18d5;
   border-color: #7b18d5;
@@ -87,6 +71,15 @@ body [class~="hover:border-[#f41a4a]"]:hover {
 }
 body [class~="stroke-[#f41a4a]"] {
   stroke: #7b18d5;
+}
+
+.dark-mode body [class~="text-[#f41a4a]"],
+.dark-mode body [class~="hover:text-[#f41a4a]"]:hover,
+.dark-mode .bix-main-menu ul li.active > a,
+.dark-mode .bix-main-menu ul li:hover > a,
+.dark-mode .bix-project-card .project-contact h5 a:hover,
+.dark-mode .bix-blog-box .blog-contact h4 a:hover {
+  color: #9d48ea;
 }
 
 .bix-color .color-primary {

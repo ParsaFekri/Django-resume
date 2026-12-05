@@ -1,4 +1,8 @@
 /* Dark */
+:root {
+  color-scheme: dark;
+}
+
 body {
   background-color: #1d1e24;
 }
@@ -425,3 +429,15 @@ ul.nav-tabs {
 .bix-tools-sidebar p {
   color: #ced2d9 !important;
 }
+
+/* Cards with a custom background color keep dark text */
+.skill-inner-box h4,
+.bix-services h5 {
+  color: #111a24 !important;
+}
+
+/* Timeline line and connectors */
+.bix-achievement div[class~="bg-[#111a24]"] {
+  background-color: #3f4458 !important;
+}
+

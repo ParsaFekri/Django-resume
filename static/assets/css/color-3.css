@@ -1,48 +1,32 @@
 /* color-3 */
 ::-moz-selection {
-  color: #f5885f;
+  color: #f04f12;
 }
 ::selection {
-  color: #f5885f;
+  color: #f04f12;
 }
 
 .bix-main-menu ul li:hover > a {
-  color: #f5885f;
+  color: #f04f12;
 }
 .bix-main-menu ul li.dropdown ul li a:hover {
-  color: #f5885f;
+  color: #f04f12;
 }
 
 .bix-project-card .project-contact h5 a:hover {
-  color: #f5885f;
+  color: #f04f12;
 }
 
 .bix-blog-box .blog-contact h4 a:hover {
-  color: #f5885f;
+  color: #f04f12;
 }
 
 .bix-main-menu > ul > li:hover > a i {
-  color: #f5885f;
-}
-
-.bix-hero-contact h4 {
-  color: #f5885f;
-}
-
-.bix-hero-contact p span {
-  color: #f5885f;
-}
-
-.bix-banner h4 span {
-  color: #f5885f;
-}
-
-.bix-hire-banner .bix-hire-contact h2 span {
-  color: #f5885f;
+  color: #f04f12;
 }
 
 a.back-to-top {
-  color: #f5885f;
+  color: #f04f12;
   border-color: #f5885f;
 }
 a.back-to-top svg path {
@@ -62,7 +46,7 @@ a.back-to-top svg path {
 .bix-main-menu ul li.dropdown ul li.active a,
 .bix-main-menu ul li.dropdown ul li:hover > a i,
 .bix-main-menu ul li.dropdown ul li a:hover i {
-  color: #f5885f;
+  color: #f04f12;
 }
 .bix-main-menu > ul > li:hover > a:before,
 .bix-main-menu > ul > li.active > a:before {
@@ -75,7 +59,7 @@ a.back-to-top svg path {
 
 body [class~="text-[#f41a4a]"],
 body [class~="hover:text-[#f41a4a]"]:hover {
-  color: #f5885f;
+  color: #f04f12;
 }
 body [class~="bg-[#f41a4a]"],
 body [class~="hover:bg-[#f41a4a]"]:hover {
@@ -87,6 +71,26 @@ body [class~="hover:border-[#f41a4a]"]:hover {
 }
 body [class~="stroke-[#f41a4a]"] {
   stroke: #f5885f;
+}
+
+body [class~="bg-[#f41a4a]"],
+body [class~="hover:bg-[#f41a4a]"]:hover {
+  color: #111a24;
+}
+body .bix-button[class~="bg-[#f41a4a]"] {
+  color: #111a24;
+}
+body .bix-button[class~="bg-[#f41a4a]"]:hover {
+  color: #fff;
+}
+
+.dark-mode body [class~="text-[#f41a4a]"],
+.dark-mode body [class~="hover:text-[#f41a4a]"]:hover,
+.dark-mode .bix-main-menu ul li.active > a,
+.dark-mode .bix-main-menu ul li:hover > a,
+.dark-mode .bix-project-card .project-contact h5 a:hover,
+.dark-mode .bix-blog-box .blog-contact h4 a:hover {
+  color: #f5885f;
 }
 
 .bix-color .color-primary {
