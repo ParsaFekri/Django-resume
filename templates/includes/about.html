@@ -31,7 +31,7 @@
                         <img src="{{ about.main_image.url }}" alt="{{ about.name }}" class="w-full rounded-[200px]">
                     {% endif %}
                     <div class="inner-item transition-all duration-[0.3s] ease-in-out h-full absolute top-[0] right-[-7px] flex flex-col justify-center z-[0] opacity-[0]">
-                        {% for social in about.social_links.all|slice:':3' %}
+                        {% for social in about.social_links.all|slice:':4' %}
                             <a class="box-inner my-[20px] relative" href="{{ social.url }}">
                                 {% if social.icon %}
                                     <img src="{{ social.icon.url }}" alt="{{ social.name }}" class="w-[18px] h-[18px] relative z-[1] rounded-[0]">
