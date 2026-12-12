@@ -67,6 +67,13 @@ h4, h5, h6 {
   background-color: #fff;
   z-index: 45;
 }
+.dark-mode body,
+.dark-mode .bix-loader {
+  background-color: #1d1e24;
+}
+.dark-mode .bix-loader .loader:before {
+  border-color: #9ba5b5;
+}
 .bix-loader img {
   width: 60px;
   position: absolute;
