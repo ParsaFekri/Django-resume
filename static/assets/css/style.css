@@ -932,7 +932,13 @@ ul#contact_tabs li.active a {
 
 .bix-about-img:hover .inner-item {
   opacity: 1;
-  right: 8px;
+}
+.bix-about-img .inner-item .box-inner {
+  --angle: calc((var(--i) - var(--r)) / 2 * 26deg);
+  top: calc(50% + 50% * sin(var(--angle)));
+  left: calc(50% + 50% * cos(var(--angle)));
+  -webkit-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
 }
 .bix-about-img .inner-item .box-inner:after {
   content: "";
@@ -942,10 +948,10 @@ ul#contact_tabs li.active a {
   background-repeat: no-repeat;
   background-size: 100%;
   position: absolute;
-  top: -4px;
-  right: -10px;
-  -webkit-transform: rotate(90deg);
-          transform: rotate(90deg);
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%) rotate(calc(90deg + var(--angle)));
+          transform: translate(-50%, -50%) rotate(calc(90deg + var(--angle)));
   z-index: 0;
 }
 
