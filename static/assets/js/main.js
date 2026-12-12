@@ -322,7 +322,7 @@
     $(".bix-tools-dark .light").on("click", function () {
         $("#add_dark").remove();
         $("html").removeClass("dark-mode");
-        remember("bix-mode", null);
+        remember("bix-mode", "light");
     });
     $(".bix-tools-dark .dark").on("click", function () {
         $("#add_dark").remove();
