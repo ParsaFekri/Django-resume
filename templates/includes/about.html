@@ -28,11 +28,11 @@
             <div class="max-[1199px]:order-1 min-[1200px]:w-[33.33%] min-[992px]:w-[100%] w-full px-[12px] mb-[30px]" data-aos="fade-up" data-aos-duration="2000" data-aos-delay="600">
                 <div class="bix-about-img border-[1px] border-solid border-[#111a24] p-[15px] rounded-[200px] relative max-[1199px]:max-w-fit max-[1199px]:m-auto">
                     {% if about.main_image %}
-                        <img src="{{ about.main_image.url }}" alt="{{ about.name }}" class="w-full aspect-[3/4] object-cover rounded-[200px]">
+                        <img src="{{ about.main_image.url }}" alt="{{ about.name }}" class="w-full aspect-square object-cover rounded-[200px]">
                     {% endif %}
                     <div class="inner-item transition-all duration-[0.3s] ease-in-out absolute inset-[0] z-[0] opacity-[0] pointer-events-none">
                         {% for social in about.social_links.all|slice:':4' %}
-                            <a class="box-inner absolute w-[30px] h-[30px] flex items-center justify-center pointer-events-auto" href="{{ social.url }}">
+                            <a class="box-inner absolute w-[30px] h-[30px] flex items-center justify-center pointer-events-auto" style="--i: {{ forloop.counter0 }}; --r: {{ forloop.revcounter0 }};" href="{{ social.url }}">
                                 {% if social.icon %}
                                     <img src="{{ social.icon.url }}" alt="{{ social.name }}" class="w-[18px] h-[18px] relative z-[1] rounded-[0]">
                                 {% endif %}
