@@ -161,6 +161,32 @@
         filterList.init();
     });
 
+    /* Social icons on the about photo ring */
+    function placeSocialIcons() {
+        $(".bix-about-img .inner-item").each(function () {
+            var box = $(this);
+            var w = box.width();
+            var h = box.height();
+            var radius = Math.min(200, w / 2, h / 2);
+            var half = (h - 2 * radius) / 2;
+            var icons = box.find(".box-inner");
+
+            icons.each(function (i) {
+                var d = (i - (icons.length - 1) / 2) * 54;
+                var straight = Math.max(-half, Math.min(half, d));
+                var phi = (d - straight) / radius;
+
+                $(this).css({
+                    left: w - radius + radius * Math.cos(phi),
+                    top: h / 2 + straight + radius * Math.sin(phi)
+                })[0].style.setProperty("--angle", phi + "rad");
+            });
+        });
+    }
+
+    placeSocialIcons();
+    $(window).on("load resize", placeSocialIcons);
+
     /* Testimonials */
     $('.testimonials-slider').owlCarousel({
         loop: true,

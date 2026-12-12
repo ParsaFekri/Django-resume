@@ -934,9 +934,6 @@ ul#contact_tabs li.active a {
   opacity: 1;
 }
 .bix-about-img .inner-item .box-inner {
-  --angle: calc((var(--i) - var(--r)) / 2 * 26deg);
-  top: calc(50% + 50% * sin(var(--angle)));
-  left: calc(50% + 50% * cos(var(--angle)));
   -webkit-transform: translate(-50%, -50%);
           transform: translate(-50%, -50%);
 }
