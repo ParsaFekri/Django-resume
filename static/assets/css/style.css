@@ -74,6 +74,10 @@ h4, h5, h6 {
 .dark-mode .bix-loader .loader:before {
   border-color: #9ba5b5;
 }
+.dark-mode .bix-loader img {
+  -webkit-filter: invert(1) brightness(1.2);
+          filter: invert(1) brightness(1.2);
+}
 .bix-loader img {
   width: 60px;
   position: absolute;
