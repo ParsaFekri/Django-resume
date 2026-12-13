@@ -397,6 +397,25 @@ h4, h5, h6 {
   right: 0;
   z-index: -1;
 }
+.bix-hero-img .hero-inner-img {
+  --frame: 500px;
+  min-height: calc(var(--frame) * 1.15);
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+.bix-hero-img .hero-inner-img .hero-parallax {
+  width: calc(var(--frame) * 0.8);
+  max-height: calc(var(--frame) * 0.8);
+  -o-object-fit: contain;
+     object-fit: contain;
+}
 .bix-hero-img .hero-inner-img:after {
   content: "";
   height: 500px;
@@ -404,11 +423,11 @@ h4, h5, h6 {
   background-image: url("../img/hero/shape-one.png");
   background-repeat: no-repeat;
   background-size: 100%;
-  margin: auto;
   position: absolute;
-  bottom: -20px;
-  right: 0;
-  left: 0;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
   z-index: -1;
 }
 .bix-hero-img .hero-inner-img:before {
@@ -418,11 +437,11 @@ h4, h5, h6 {
   background-size: 100%;
   height: 550px;
   width: 550px;
-  margin: auto;
   position: absolute;
-  bottom: -40px;
-  right: 0;
-  left: 0;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
   z-index: -1;
 }
 
@@ -489,6 +508,9 @@ h4, h5, h6 {
     height: 450px;
     width: 450px;
   }
+  .bix-hero-img .hero-inner-img {
+    --frame: 400px;
+  }
   .bix-hero-img .hero-inner-img:after {
     height: 400px;
     width: 400px;
@@ -505,6 +527,9 @@ h4, h5, h6 {
   .section-hero:after {
     height: 130px;
     width: 600px;
+  }
+  .bix-hero-img .hero-inner-img {
+    --frame: 350px;
   }
   .bix-hero-img .hero-inner-img:after {
     height: 350px;
@@ -545,14 +570,13 @@ h4, h5, h6 {
   .bix-hero-img .hero-inner-img:before {
     height: 450px;
     width: 450px;
-    bottom: -35px;
-    right: -9px;
+  }
+  .bix-hero-img .hero-inner-img {
+    --frame: 400px;
   }
   .bix-hero-img .hero-inner-img:after {
     height: 400px;
     width: 400px;
-    bottom: -12px;
-    right: -9px;
   }
   .bix-hero-contact h1:after {
     left: 300px;
@@ -566,6 +590,9 @@ h4, h5, h6 {
     height: 450px;
     width: 450px;
   }
+  .bix-hero-img .hero-inner-img {
+    --frame: 400px;
+  }
   .bix-hero-img .hero-inner-img:after {
     height: 400px;
     width: 400px;
@@ -575,14 +602,13 @@ h4, h5, h6 {
   .bix-hero-img .hero-inner-img:before {
     height: 280px;
     width: 280px;
-    bottom: -20px;
-    right: -10px;
+  }
+  .bix-hero-img .hero-inner-img {
+    --frame: 260px;
   }
   .bix-hero-img .hero-inner-img:after {
     height: 260px;
     width: 260px;
-    bottom: -9px;
-    right: -10px;
   }
   .bix-hero-img:after {
     width: 30px;
