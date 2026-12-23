@@ -958,6 +958,9 @@ ul#contact_tabs li.active a {
             transform: rotate(0deg);
   }
 }
+.bix-rounded-circle svg text textPath {
+  direction: ltr;
+}
 .bix-rounded-circle:hover svg {
   -webkit-animation: rotateText 10s linear infinite;
           animation: rotateText 10s linear infinite;
